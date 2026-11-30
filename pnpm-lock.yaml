@@ -68,7 +68,7 @@ importers:
         version: 0.18.0
       '@lucide/vue':
         specifier: ^1.48.0
-        version: 1.78.0(vue@3.5.46(typescript@6.0.3))
+        version: 1.81.0(vue@3.5.46(typescript@6.0.3))
       '@neondatabase/serverless':
         specifier: ^1.0.0
         version: 1.2.1
@@ -2733,8 +2733,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@lucide/vue@1.78.0':
-    resolution: {integrity: sha512-yIh9Fv8cuPRuUmo6fTBlhWfUdl8v9IEnV9Fge29d79WEpbWOMu5XfcwAveLfjFe47HfAfNcJF10sXAzwaZfWRg==}
+  '@lucide/vue@1.81.0':
+    resolution: {integrity: sha512-IVXQr5EgAJex9OQcEyTOH2KzLxWQ4mQ/3R6Y4fx58ApqwGHnQYFXmifYe9/rqLma6CWKMtq79SeBnQ8dE+s3YA==}
     peerDependencies:
       vue: 3.5.46
 
@@ -12763,7 +12763,7 @@ snapshots:
   '@libsql/win32-x64-msvc@0.5.29':
     optional: true
 
-  '@lucide/vue@1.78.0(vue@3.5.46(typescript@6.0.3))':
+  '@lucide/vue@1.81.0(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       vue: 3.5.46(typescript@6.0.3)
 
