@@ -43,8 +43,8 @@
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.0.0",
+    "@msw/serve": "^0.11.0",
     "@mswjs/data": "^0.16.2",
-    "@mswjs/http-middleware": "^0.10.3",
     "@ngneat/falso": "^8.0.2",
     "@playwright/test": "^1.64.1",
     "@storybook/addon-essentials": "^8.5.1",
