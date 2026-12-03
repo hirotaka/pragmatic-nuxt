@@ -1,12 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-import {
-  createDiscussion,
-  createComment,
-} from '../../src/testing/data-generators';
+import { createDiscussion } from '../../src/testing/data-generators';
 test('smoke', async ({ page }) => {
   const discussion = createDiscussion();
-  const comment = createComment();
 
   await page.goto('/');
   await page.getByRole('button', { name: 'Get started' }).click();
@@ -52,12 +48,13 @@ test('smoke', async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText(`${discussion.body} - updated`)).toBeVisible();
 
-  // create comment:
+  // The original body is still a substring of the updated discussion body.
+  const commentText = page.getByText(discussion.body, { exact: true });
   await page.getByRole('button', { name: 'Create Comment' }).click();
   await page.getByLabel('Body').click();
-  await page.getByLabel('Body').fill(comment.body);
+  await page.getByLabel('Body').fill(discussion.body);
   await page.getByRole('button', { name: 'Submit' }).click();
-  await expect(page.getByText(comment.body)).toBeVisible();
+  await expect(commentText).toBeVisible();
   await page
     .getByLabel('Comment Created')
     .getByRole('button', { name: 'Close' })
@@ -76,7 +73,7 @@ test('smoke', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'No Comments Found' }),
   ).toBeVisible();
-  await expect(page.getByText(comment.body)).toBeHidden();
+  await expect(commentText).toBeHidden();
 
   // go back to discussions:
   await page.getByRole('link', { name: 'Discussions' }).click();
