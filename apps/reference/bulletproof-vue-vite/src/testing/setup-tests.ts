@@ -17,7 +17,7 @@ const originalWarn = console.warn;
 const originalError = console.error;
 
 beforeAll(() => {
-  server.listen({ onUnhandledRequest: 'error' });
+  server.listen({ onUnhandledFrame: 'error' });
 
   // Suppress Radix UI aria-describedby warnings
   console.warn = (...args: unknown[]) => {
