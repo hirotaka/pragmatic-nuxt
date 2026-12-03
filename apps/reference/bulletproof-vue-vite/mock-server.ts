@@ -1,4 +1,4 @@
-import { createMiddleware } from '@mswjs/http-middleware'
+import { createMiddleware } from '@msw/serve/express'
 import cors from 'cors'
 import express from 'express'
 import logger from 'pino-http'

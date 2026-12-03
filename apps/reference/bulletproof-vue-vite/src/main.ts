@@ -3,6 +3,7 @@ import './index.css'
 import { VueQueryPlugin } from '@tanstack/vue-query'
 import { VueQueryDevtools } from '@tanstack/vue-query-devtools'
 import { createHead } from '@unhead/vue/client'
+import { HttpNetworkFrame } from 'msw/experimental'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import VueDOMPurifyHTML from 'vue-dompurify-html'
@@ -22,9 +23,14 @@ const enableMocking = async () => {
 
     await initializeDb()
     await worker.start({
-      onUnhandledRequest(request, print) {
+      onUnhandledFrame({ frame, defaults }) {
+        if (!(frame instanceof HttpNetworkFrame)) {
+          defaults.warn()
+          return
+        }
+
         // Ignore static file requests (Vite HMR, modules, assets)
-        const url = new URL(request.url)
+        const url = new URL(frame.data.request.url)
         const isStaticFile =
           url.pathname.startsWith('/src/') ||
           url.pathname.startsWith('/node_modules/') ||
@@ -36,7 +42,7 @@ const enableMocking = async () => {
         }
 
         // Log unhandled API requests
-        print.warning()
+        defaults.warn()
       },
     })
     return
