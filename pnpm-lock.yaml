@@ -92,7 +92,7 @@ importers:
         version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
       '@regle/schemas':
         specifier: ^1.13.0
-        version: 1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
+        version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
       '@vueuse/core':
         specifier: ^15.0.0
         version: 15.1.0(vue@3.5.46(typescript@6.0.3))
@@ -497,7 +497,7 @@ importers:
         version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
       '@regle/schemas':
         specifier: ^1.13.0
-        version: 1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
+        version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
@@ -678,7 +678,7 @@ importers:
         version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
       '@regle/schemas':
         specifier: ^1.13.0
-        version: 1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
+        version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
@@ -1007,7 +1007,7 @@ importers:
         version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
       '@regle/schemas':
         specifier: ^1.13.0
-        version: 1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
+        version: 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)
       '@tanstack/vue-query':
         specifier: 5.108.4
         version: 5.108.4(vue@3.5.46(typescript@6.0.3))
@@ -4056,15 +4056,6 @@ packages:
   '@quansync/fs@1.0.0':
     resolution: {integrity: sha512-4TJ3DFtlf1L5LDMaM6CanJ/0lckGNtJcMjQ1NAV6zDmA0tEHKZtxNKin8EgPaVX1YzljbxckyT2tJrpQKAtngQ==}
 
-  '@regle/core@1.30.1':
-    resolution: {integrity: sha512-48Ns5OWWkLV6wh9w5B+szAQU5cXsSC5hXdcm6zKQhyAFW5ILsQIAhGuPmREBZy2NfVT3711xXytVeFwYB9XdkA==}
-    peerDependencies:
-      pinia: '>=2.2.5'
-      vue: 3.5.46
-    peerDependenciesMeta:
-      pinia:
-        optional: true
-
   '@regle/core@1.30.2':
     resolution: {integrity: sha512-/z0byX7WTFE9prkhGdqJijGwwuJlqphBdtByrzYq272dF4ktBauAbZ3rV7Bpg4v4TlWVW/jeBBfcAXpD47vq9w==}
     peerDependencies:
@@ -4078,25 +4069,8 @@ packages:
     resolution: {integrity: sha512-BAsYSZ45D8CL+0Unq7I9gBD6mkuqWlugzHA1nc2kMRZApb6nauKscPAAhoEWvgi7iYcV2rXTqnOOa4ocGpIWtA==}
     engines: {node: ^20.19.0 || >=22.12.0}
 
-  '@regle/rules@1.30.1':
-    resolution: {integrity: sha512-TlQXpx2owE+AMzu8NOiNptDH4/EgKCpBJCx9YkwXYkYFSS1g6h6gDG5JCCz4+0trvzW+KziWvW/3Iu/bryvbRg==}
-
   '@regle/rules@1.30.2':
     resolution: {integrity: sha512-2zwjHvg+252oY/TrnOcElhfpJ9gW1mfVNFxYKm+XFsgbA1tAvwZc3D5/t4AvId7PwX2w3+V2AZ/yj5iLS8TRXQ==}
-
-  '@regle/schemas@1.30.1':
-    resolution: {integrity: sha512-rUmvTD0/gI8p+0V2jrU56zzOejClprSFAveDEUkic/yh/qf6oYiXz1iKtJ1OOY4ytIynAYGY4OBMqXpwhObhmQ==}
-    peerDependencies:
-      arktype: ^2.1.0 || ^3.0.0
-      valibot: ^1.4.2
-      zod: ^3.24.0 || ^4.0.0
-    peerDependenciesMeta:
-      arktype:
-        optional: true
-      valibot:
-        optional: true
-      zod:
-        optional: true
 
   '@regle/schemas@1.30.2':
     resolution: {integrity: sha512-UZZJf+wIYeD1UGVGpvtnhv09M5f/7kHgoYQ+CXljZb3FggLfVHZEUBbXUNmilE7iPhVFaWVCha9j/YH4twFvAQ==}
@@ -15759,15 +15733,6 @@ snapshots:
     dependencies:
       quansync: 1.0.0
 
-  '@regle/core@1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      '@vue/devtools-api': 8.2.1
-      type-fest: 5.10.0
-      vue: 3.5.46(typescript@6.0.3)
-    optionalDependencies:
-      pinia: 4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3))
-
   '@regle/core@1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@standard-schema/spec': 1.1.0
@@ -15803,30 +15768,10 @@ snapshots:
       - vue
       - zod
 
-  '@regle/rules@1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
-    dependencies:
-      '@regle/core': 1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
-      type-fest: 5.10.0
-    transitivePeerDependencies:
-      - pinia
-      - vue
-
   '@regle/rules@1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))':
     dependencies:
       '@regle/core': 1.30.2(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
       type-fest: 5.10.0
-    transitivePeerDependencies:
-      - pinia
-      - vue
-
-  '@regle/schemas@1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))(zod@4.6.7)':
-    dependencies:
-      '@regle/core': 1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
-      '@regle/rules': 1.30.1(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.46(typescript@6.0.3)))(vue@3.5.46(typescript@6.0.3))
-      '@standard-schema/spec': 1.1.0
-      type-fest: 5.10.0
-    optionalDependencies:
-      zod: 4.6.7
     transitivePeerDependencies:
       - pinia
       - vue
@@ -15842,7 +15787,6 @@ snapshots:
     transitivePeerDependencies:
       - pinia
       - vue
-    optional: true
 
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
