@@ -45,7 +45,7 @@
     "@vue/test-utils": "2.6.0",
     "eslint": "^10.14.0",
     "happy-dom": "21.0.4",
-    "playwright-core": "1.65.1",
+    "playwright-core": "1.65.2",
     "typescript": "^5.9.3",
     "vitest": "4.1.12",
     "vue-tsc": "^3.3.14",
