@@ -3,9 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "bash -lc 'if [[ -z \"${WORKERS_CI_BRANCH:-}\" || \"$WORKERS_CI_BRANCH\" == \"main-worker\" ]]; then pnpm run build:production; else pnpm run build:preview; fi'",
-    "build:production": "rm -rf .nuxt && NODE_OPTIONS=--max-old-space-size=4096 NITRO_PRESET=cloudflare_module nuxt build",
-    "build:preview": "rm -rf .nuxt && NODE_OPTIONS=--max-old-space-size=4096 NITRO_PRESET=cloudflare_module CLOUDFLARE_ENV=preview nuxt build --envName preview",
+    "build": "NITRO_PRESET=cloudflare_module nuxt build",
     "dev": "nuxt dev",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -25,8 +23,8 @@
     "db:seed": "nuxt prepare && node --experimental-strip-types server/db/seed/seedCli.mjs",
     "db:clear:d1": "wrangler d1 execute bulletproof-nuxt --remote --file db/clear.sql",
     "db:clear:d1:preview": "wrangler d1 execute bulletproof-nuxt-preview --remote --file db/clear.sql",
-    "deploy:cloudflare": "sh -c 'pnpm exec wrangler --cwd .output/server d1 migrations apply DB --remote && pnpm exec wrangler --cwd .output deploy --keep-vars'",
-    "deploy:cloudflare:preview": "sh -c 'pnpm exec wrangler --cwd .output/server d1 migrations apply DB --remote && pnpm exec wrangler --cwd .output versions upload'",
+    "deploy:cloudflare": ": \"${D1_DATABASE_ID:?}\" && pnpm exec wrangler --cwd .output/server d1 migrations apply DB --remote && pnpm exec wrangler --cwd .output deploy --keep-vars",
+    "deploy:cloudflare:preview": ": \"${D1_DATABASE_ID:?}\" && pnpm exec wrangler --cwd .output/server d1 migrations apply DB --remote && pnpm exec wrangler preview --config .output/server/wrangler.json",
     "lint": "eslint .",
     "type-check": "nuxt typecheck"
   },
