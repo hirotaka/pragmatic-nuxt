@@ -37,7 +37,7 @@
   },
   "dependencies": {
     "@adonisjs/hash": "^9.1.1",
-    "@electric-sql/pglite": "^0.5.4",
+    "@electric-sql/pglite": "^0.6.0",
     "@libsql/client": "^0.18.0",
     "@neondatabase/serverless": "^1.0.0",
     "@nuxthub/core": "0.10.15",
@@ -47,7 +47,7 @@
     "@regle/nuxt": "^1.0.0",
     "@regle/rules": "^1.0.0",
     "@regle/schemas": "^1.13.0",
-    "@tanstack/vue-query": "5.108.4",
+    "@tanstack/vue-query": "5.108.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.18",
