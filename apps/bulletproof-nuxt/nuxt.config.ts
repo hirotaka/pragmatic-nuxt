@@ -8,7 +8,8 @@ const isPreviewBuild = buildBranch !== "main";
 const isPostgresBuild = process.env.NUXT_HUB_DB_DIALECT === "postgresql";
 const isCloudflarePostgresBuild = isCloudflareBuild && isPostgresBuild;
 
-// Worker Previews do not inherit the top-level DB used by Wrangler migrations.
+// Worker Previews don't inherit the top-level DB binding. Use the same D1
+// database for the demo's Preview runtime and Wrangler migrations.
 const previewWrangler = {
   name: "bulletproof-nuxt",
   previews: {
