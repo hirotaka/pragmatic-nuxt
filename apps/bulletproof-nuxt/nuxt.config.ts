@@ -3,7 +3,8 @@ import tailwindcss from "@tailwindcss/vite";
 const databaseId = process.env.D1_DATABASE_ID?.trim();
 
 const isCloudflareBuild = process.env.NITRO_PRESET === "cloudflare_module";
-const isPreviewBuild = (process.env.WORKERS_CI_BRANCH || "main") !== "main";
+const buildBranch = process.env.WORKERS_CI_BRANCH || "main";
+const isPreviewBuild = buildBranch !== "main";
 const isPostgresBuild = process.env.NUXT_HUB_DB_DIALECT === "postgresql";
 const isCloudflarePostgresBuild = isCloudflareBuild && isPostgresBuild;
 
