@@ -29,6 +29,7 @@ const { addNotification, canAccessAdmin, clearSession, mockRoute, mockUser, rout
   canAccessAdmin: { value: true },
   clearSession: vi.fn(),
   mockRoute: {
+    matched: [],
     path: "/app",
     fullPath: "/app",
   },

@@ -14,13 +14,8 @@ const { invalidateQueries, fetchMock } = vi.hoisted(() => ({
   fetchMock: vi.fn(),
 }));
 
-vi.mock("#imports", async importOriginal => ({
-  ...await importOriginal<typeof import("#imports")>(),
-  $fetch: fetchMock,
-}));
-
-vi.mock("#build/fetch.mjs", () => ({
-  $fetch: fetchMock,
+vi.mock("#layers/base/app/utils/createAppApi", () => ({
+  createAppApi: () => fetchMock,
 }));
 
 vi.mock("@pinia/colada", async importOriginal => ({
@@ -31,8 +26,6 @@ vi.mock("@pinia/colada", async importOriginal => ({
 beforeEach(() => {
   invalidateQueries.mockReset().mockResolvedValue(undefined);
   fetchMock.mockReset().mockResolvedValue(new Response(null, { status: 204 }));
-  vi.stubGlobal("fetch", fetchMock);
-  Object.assign(useNuxtApp(), { $api: fetchMock });
 });
 
 test("create mutation sends the write through $api", async () => {
