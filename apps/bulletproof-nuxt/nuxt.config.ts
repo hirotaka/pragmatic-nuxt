@@ -1,9 +1,19 @@
 import tailwindcss from "@tailwindcss/vite";
 
+const databaseId = process.env.D1_DATABASE_ID?.trim();
+
 const isCloudflareBuild = process.env.NITRO_PRESET === "cloudflare_module";
-const isPreviewBuild = process.env.CLOUDFLARE_ENV === "preview";
+const isPreviewBuild = (process.env.WORKERS_CI_BRANCH || "main") !== "main";
 const isPostgresBuild = process.env.NUXT_HUB_DB_DIALECT === "postgresql";
 const isCloudflarePostgresBuild = isCloudflareBuild && isPostgresBuild;
+
+// Worker Previews do not inherit the top-level DB used by Wrangler migrations.
+const previewWrangler = {
+  name: "bulletproof-nuxt",
+  previews: {
+    d1_databases: [{ binding: "DB", database_id: databaseId }],
+  },
+};
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -44,6 +54,9 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   nitro: {
     ignore: ["**/__tests__/**", "**/*.test.*", "**/*.spec.*"],
+    cloudflare: isCloudflareBuild && isPreviewBuild && !isPostgresBuild && databaseId
+      ? { wrangler: previewWrangler }
+      : undefined,
     typescript: {
       tsConfig: {
         include: ["../test/support/requestRuntime.ts"],
@@ -66,11 +79,7 @@ export default defineNuxtConfig({
           ? {
               dialect: "sqlite",
               driver: "d1",
-              connection: {
-                databaseId: isPreviewBuild
-                  ? "e4519eb7-fe8b-4fa4-8f35-a8f33dc5eda0"
-                  : "d51277bf-fa2b-4f23-a140-edafa3260319",
-              },
+              connection: { databaseId },
               applyMigrationsDuringBuild: false,
             }
           : "sqlite",
