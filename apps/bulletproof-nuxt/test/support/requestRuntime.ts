@@ -1,9 +1,9 @@
 import { db, schema } from "@nuxthub/db";
 import { createDiscussionRepository } from "#layers/discussions/server/repository/discussionRepository";
 import { createCommentRepository } from "#layers/discussions/server/repository/commentRepository";
-import { useNitroApp } from "nitropack/runtime";
 import { getSession } from "nuxt/server";
 
+// Auto-import useNitroApp before hashPassword so Nitro initializes before the auth helpers.
 const app = useNitroApp();
 
 export const localFetch = app.localFetch;

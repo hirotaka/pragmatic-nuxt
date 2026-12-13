@@ -7,11 +7,7 @@ const { createMock, requestHeaders } = vi.hoisted(() => ({
   requestHeaders: vi.fn(),
 }));
 
-vi.mock("#imports", async importOriginal => ({
-  ...await importOriginal<typeof import("#imports")>(),
-  $fetch: { create: createMock },
-}));
-vi.mock("#build/fetch.mjs", () => ({ $fetch: { create: createMock } }));
+mockNuxtImport("$fetch", () => ({ create: createMock }));
 mockNuxtImport("useRequestHeaders", () => requestHeaders);
 
 beforeEach(() => {

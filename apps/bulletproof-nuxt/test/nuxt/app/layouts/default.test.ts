@@ -31,6 +31,7 @@ const { addNotification, canAccessAdmin, clearSession, mockRoute, mockUser, rout
   mockRoute: {
     path: "/app",
     fullPath: "/app",
+    matched: [],
   },
   mockUser: {
     id: "user-1",
