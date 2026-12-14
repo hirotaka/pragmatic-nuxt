@@ -662,7 +662,7 @@ importers:
         version: 0.2.1(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))
       '@pinia/colada-plugin-retry':
         specifier: ^1.0.2
-        version: 1.0.3(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))
+        version: 1.0.4(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))
       '@pinia/nuxt':
         specifier: ^0.11.3
         version: 0.11.3(magicast@0.5.5)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))
@@ -4031,10 +4031,10 @@ packages:
     peerDependencies:
       '@pinia/colada': '>=1.1.0'
 
-  '@pinia/colada-plugin-retry@1.0.3':
-    resolution: {integrity: sha512-kyPJv8BQ++yXNoBC9SMYokvOB7KRqLp62lnQlXuVBBP5fpVQL3UCjKfjdMUz2+e9s8f6X9UIvaEluwHair0jGA==}
+  '@pinia/colada-plugin-retry@1.0.4':
+    resolution: {integrity: sha512-rEM+xvBjUxqqwxTZ07WtxHEIublPEkHEMyAllKPYSlEVMF0eqYPwQuTAiW7YOzvJKPR1hEN/fp+/ACJEgbRVgg==}
     peerDependencies:
-      '@pinia/colada': '>=1.4.6'
+      '@pinia/colada': '>=2.0.2'
 
   '@pinia/colada@1.4.9':
     resolution: {integrity: sha512-3kMNQYjSTfFmyiqfE8CTDv2giY1I76j5ZbijhFI4+rnkEBA79PLBPqUKNILACC53Py/XL8jPACeO5jWyXQn51Q==}
@@ -15772,7 +15772,7 @@ snapshots:
     dependencies:
       '@pinia/colada': 1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
 
-  '@pinia/colada-plugin-retry@1.0.3(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))':
+  '@pinia/colada-plugin-retry@1.0.4(@pinia/colada@1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3)))':
     dependencies:
       '@pinia/colada': 1.4.9(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))
 
