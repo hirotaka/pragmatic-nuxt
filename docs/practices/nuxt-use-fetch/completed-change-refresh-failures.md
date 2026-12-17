@@ -77,7 +77,7 @@ The `catch` handles only the update request. The data reload starts after the up
 
 ## App Examples
 
-- [`DiscussionUpdateForm.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateForm.vue) handles the update request in its own `try/catch`, shows `Discussion Updated`, and emits success. [`DiscussionView.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionView.vue) then reloads the shared discussion outside the mutation handler before closing the drawer.
+- [`DiscussionUpdateForm.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateForm.vue) handles the update request in its own `try/catch`, shows `Discussion Updated`, and emits success. [`DiscussionUpdateDrawer.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateDrawer.vue) then reloads the shared discussion outside the mutation handler before closing the drawer.
 - [`UserDeleteDialog.vue`](../../../apps/bulletproof-nuxt/layers/users/app/components/UserDeleteDialog.vue) shows `User Deleted` and closes after the deletion succeeds. [`UserList.vue`](../../../apps/bulletproof-nuxt/layers/users/app/components/UserList.vue) reloads the user list separately after receiving that success event.
 
 ## Trade-offs and Limitations

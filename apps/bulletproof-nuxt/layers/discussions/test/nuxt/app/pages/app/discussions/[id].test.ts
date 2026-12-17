@@ -68,6 +68,7 @@ beforeEach(() => {
   clearNuxtData();
   notify.mockReset();
   route.params.id = "discussion-1";
+  session.value.user.role = "ADMIN";
   detail = discussion;
   comments = [comment];
   hasMore = false;
@@ -168,6 +169,37 @@ test("does not compose detail children before discussion data is available", asy
   expect(page.queryByRole("button", { name: "Update Discussion" })).toBeNull();
   expect(page.queryByRole("button", { name: "Create Comment" })).toBeNull();
   expect(commentReads).not.toHaveBeenCalled();
+});
+
+test("shows the discussion without edit controls to a non-admin", async () => {
+  session.value.user.role = "USER";
+  const page = await mountPage();
+  expect(page.getByText(discussion.body)).toBeTruthy();
+  expect(page.queryByRole("button", { name: "Update Discussion" })).toBeNull();
+  expect(reads).toHaveBeenCalledOnce();
+});
+
+test("validates the edit before updating the discussion", async () => {
+  const form = await drawer(await mountPage(), "Update Discussion");
+  await userEvent.clear(form.getByLabelText("Title"));
+  await userEvent.click(form.getByRole("button", { name: "Submit" }));
+  await form.findByText("Required");
+  expect(updates).not.toHaveBeenCalled();
+});
+
+test("keeps the update successful when the detail refresh fails", async () => {
+  const form = await drawer(await mountPage(), "Update Discussion");
+  reads.mockImplementation(() => Response.json({ statusCode: 403, message: "Read denied" }, { status: 403 }));
+  await userEvent.click(form.getByRole("button", { name: "Submit" }));
+  await waitFor(() => expect(reads).toHaveBeenCalledTimes(2));
+  await waitFor(() =>
+    expect(within(document.body).queryByRole("dialog", { name: "Update Discussion" })).toBeNull(),
+  );
+  expect(updates).toHaveBeenCalledOnce();
+  expect(notify.mock.calls).toEqual([
+    ["Discussion Updated"],
+    ["Error", { description: "Read denied" }],
+  ]);
 });
 
 test("preloads update data, retries a failed mutation, and refreshes before closing", async () => {
@@ -424,6 +456,29 @@ test("keeps the comment draft open until its successful refresh settles", async 
       within(document.body).queryByRole("dialog", { name: "Create Comment" }),
     ).toBeNull(),
   );
+});
+
+test("does not carry an open edit draft to another discussion", async () => {
+  const page = await mountPage();
+  const edit = await drawer(page, "Update Discussion");
+  await userEvent.type(edit.getByLabelText("Title"), " unsaved");
+  const other = { ...discussion, id: "discussion-2", title: "Second discussion" };
+  registerEndpoint("/api/discussions/discussion-2", {
+    method: "GET",
+    handler: () => other,
+  });
+  registerEndpoint("/api/discussions/discussion-2/comments", {
+    method: "GET",
+    handler: () => pageResult([]),
+  });
+  reactive(route).params.id = other.id;
+  await page.findByText(other.title);
+  await waitFor(() =>
+    expect(within(document.body).queryByRole("dialog", { name: "Update Discussion" })).toBeNull(),
+  );
+  const fresh = await drawer(page, "Update Discussion");
+  expect((fresh.getByLabelText("Title") as HTMLInputElement).value).toBe(other.title);
+  expect(updates).not.toHaveBeenCalled();
 });
 
 test("recreates the comment scope when the routed discussion identity changes", async () => {

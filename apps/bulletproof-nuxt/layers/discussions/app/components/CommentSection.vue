@@ -1,18 +1,7 @@
-<!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
-import { Plus } from "@lucide/vue";
-
-interface CommentsProps {
+const props = defineProps<{
   discussionId: string;
-}
-
-const props = defineProps<CommentsProps>();
-const { refresh } = await useCommentList(props.discussionId);
-
-const handleCreateSuccess = async (close: () => void) => {
-  await refresh();
-  close();
-};
+}>();
 </script>
 
 <template>
@@ -23,40 +12,10 @@ const handleCreateSuccess = async (close: () => void) => {
           <CardTitle>Comments</CardTitle>
           <CardDescription>Continue the discussion with your team.</CardDescription>
         </div>
-        <FormDrawer
+        <CommentCreateDrawer
           :key="props.discussionId"
-          title="Create Comment"
-        >
-          <template #triggerButton>
-            <Button
-              variant="outline"
-              size="sm"
-            >
-              <Plus
-                data-icon="inline-start"
-                aria-hidden="true"
-              />
-              Create Comment
-            </Button>
-          </template>
-
-          <template #default="{ close }">
-            <CommentCreateForm
-              :discussion-id="props.discussionId"
-              @success="handleCreateSuccess(close)"
-            />
-          </template>
-
-          <template #submitButton>
-            <Button
-              type="submit"
-              form="create-comment"
-              size="sm"
-            >
-              Submit
-            </Button>
-          </template>
-        </FormDrawer>
+          :discussion-id="props.discussionId"
+        />
       </div>
     </CardHeader>
     <CardContent>

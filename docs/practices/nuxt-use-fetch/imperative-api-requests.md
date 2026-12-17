@@ -87,7 +87,7 @@ The action defines and sends the API request. The component starts the operation
 ## App Examples
 
 - [`useDiscussionCreate`](../../../apps/bulletproof-nuxt/layers/discussions/app/composables/useDiscussionCreate.ts) sends its request through the app-provided `$api` client when the returned function is called.
-- [`DiscussionUpdateForm`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateForm.vue) waits for the update request and reports success. [`DiscussionView`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionView.vue) then refreshes the shared discussion and closes the drawer.
+- [`DiscussionUpdateForm`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateForm.vue) waits for the update request and reports success. [`DiscussionUpdateDrawer`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateDrawer.vue) then refreshes the shared discussion and closes the drawer.
 - [`useLogin`](../../../apps/bulletproof-nuxt/layers/auth/app/composables/useLogin.ts) waits for the login request and session refresh before showing its success notification.
 - [`useProfileUpdate`](../../../apps/bulletproof-nuxt/layers/users/app/composables/useProfileUpdate.ts) waits for the profile request and session refresh before it resolves.
 
