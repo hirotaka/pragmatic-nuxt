@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 apps/bulletproof-nuxt/.data
+apps/chat/.data/e2e
 .DS_Store
 dist
 dist-ssr
