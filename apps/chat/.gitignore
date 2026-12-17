@@ -1,0 +1,41 @@
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+.pi
+
+# Local env files
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Playwright
+playwright/test-results
+secrets.txt
+
+# VSC
+.history
+.vercel
+.env*.local
+
+# Wrangler build artifacts
+.wrangler
+
+# Temporary files
+tmp
