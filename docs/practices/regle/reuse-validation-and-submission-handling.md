@@ -140,7 +140,7 @@ async function handleCreated() {
 ## App Examples
 
 - [`CommentCreateForm.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/CommentCreateForm.vue) handles comment creation before emitting success.
-- [`CommentSection.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/CommentSection.vue) handles the success event by refreshing the list before closing the drawer.
+- [`CommentCreateDrawer.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/CommentCreateDrawer.vue) handles the success event by refreshing the list before closing the drawer.
 - [`FormDrawer.vue`](../../../apps/bulletproof-nuxt/app/components/FormDrawer.vue) exposes a function for closing the drawer through its default slot.
 
 ## Trade-offs and Limitations

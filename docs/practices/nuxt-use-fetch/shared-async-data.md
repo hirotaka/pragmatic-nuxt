@@ -86,10 +86,11 @@ With the same project ID, both components use the same `useFetch` call site and 
 
 ## App Examples
 
-- [`useDiscussion.ts`](../../../apps/bulletproof-nuxt/layers/discussions/app/composables/useDiscussion.ts) centralizes the discussion detail request through `useAPI` for the page, `DiscussionView`, and `UpdateDiscussion`.
+- [`useDiscussion.ts`](../../../apps/bulletproof-nuxt/layers/discussions/app/composables/useDiscussion.ts) centralizes the discussion detail request through `useAPI` for the page, `DiscussionView`, and `DiscussionUpdateDrawer`.
 - [`[id].vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/pages/app/discussions/%5Bid%5D.vue) calls `useDiscussion()` with the route ID and passes the fetched `discussion.id` to `DiscussionView`.
-- [`DiscussionView.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionView.vue) reads the discussion through the same composable and passes its current values to `DiscussionUpdateForm`. It passes the discussion body to [`MarkdownPreview.vue`](../../../apps/bulletproof-nuxt/app/components/MarkdownPreview.vue) as a prop, keeping Markdown rendering independent of data fetching.
-- [`DiscussionUpdateForm.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateForm.vue) owns the update request and emits success without receiving a refresh function. `DiscussionView` obtains `refresh()` from `useDiscussion()` and refreshes the shared data before closing the form drawer.
+- [`DiscussionView.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionView.vue) reads the discussion through the same composable and passes its ID to `DiscussionUpdateDrawer`. It passes the discussion body to [`MarkdownPreview.vue`](../../../apps/bulletproof-nuxt/app/components/MarkdownPreview.vue) as a prop, keeping Markdown rendering independent of data fetching.
+- [`DiscussionUpdateDrawer.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateDrawer.vue) calls `useDiscussion()` with `server: false` to reuse the shared discussion without starting another server request. It passes the title and body to `DiscussionUpdateForm` and refreshes the discussion before closing on success.
+- [`DiscussionUpdateForm.vue`](../../../apps/bulletproof-nuxt/layers/discussions/app/components/DiscussionUpdateForm.vue) owns the update request and emits success without receiving a refresh function.
 
 ## Trade-offs and Limitations
 

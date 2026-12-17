@@ -129,12 +129,19 @@ test("direct discussion detail renders its title on the server and content after
   const commentBody = `SSR discussion comment ${Date.now()}-${Math.random().toString(36).slice(2)}`;
   await createComment(baseURL, user, discussion.id, commentBody);
 
+  const detailRequests: Request[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname === `/api/discussions/${discussion.id}`) detailRequests.push(request);
+  });
   const { html } = await gotoWithSsrHtml(page, `/app/discussions/${discussion.id}`);
   const documentHtml = html
     .replace(/<head\b[^>]*>[\s\S]*?<\/head>/gi, "")
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
   expect(documentHtml).toContain(discussion.title);
+  expect(documentHtml).toContain("Update Discussion");
+  await expect(page.getByRole("button", { name: "Update Discussion" })).toBeVisible();
+  expect(detailRequests).toHaveLength(0);
   await expect(page.getByRole("heading", { name: discussion.title })).toBeVisible();
   await expect(page.getByText(discussion.body)).toBeVisible();
   await expect(page.getByText(commentBody)).toBeVisible();

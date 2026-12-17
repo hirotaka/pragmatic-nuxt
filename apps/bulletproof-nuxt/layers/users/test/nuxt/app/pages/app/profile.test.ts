@@ -1,4 +1,4 @@
-import { computed } from "vue";
+import { computed, shallowRef } from "vue";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import {
   mockNuxtImport,
@@ -10,11 +10,11 @@ import { cleanup, waitFor, within } from "@testing-library/vue";
 import userEvent from "@testing-library/user-event";
 import ProfilePage from "#layers/users/app/pages/app/profile.vue";
 
-const { notify, refreshSession, session } = vi.hoisted(() => ({
+const { notify, refreshSession } = vi.hoisted(() => ({
   notify: vi.fn(),
   refreshSession: vi.fn(),
-  session: { value: null as Record<string, unknown> | null },
 }));
+const session = shallowRef<Record<string, unknown> | null>(null);
 
 const profile = {
   id: "user-1",
@@ -48,18 +48,19 @@ afterEach(() => {
 });
 
 async function openProfile() {
-  const wrapper = await mountSuspended(ProfilePage);
+  const wrapper = await mountSuspended(ProfilePage, { attachTo: document.body });
   owners.push(wrapper);
   const page = within(wrapper.element as HTMLElement);
-  await userEvent.click(page.getByRole("button", { name: "Update Profile" }));
+  const trigger = page.getByRole("button", { name: "Update Profile" });
+  await userEvent.click(trigger);
   const drawer = await within(document.body).findByRole("dialog", {
     name: "Update Profile",
   });
-  return { page, drawer: within(drawer) };
+  return { page, trigger, drawer: within(drawer) };
 }
 
 test("shows the signed-in profile and populates the real update drawer", async () => {
-  const { page, drawer } = await openProfile();
+  const { page, trigger, drawer } = await openProfile();
   expect(
     page.getByText("Manage the account details used across this workspace."),
   ).toBeTruthy();
@@ -71,9 +72,7 @@ test("shows the signed-in profile and populates the real update drawer", async (
   expect((drawer.getByLabelText("Bio") as HTMLTextAreaElement).value).toBe(
     "Existing bio",
   );
-  expect(
-    page.getByRole("button", { name: "Update Profile" }).querySelector("svg"),
-  ).toBeTruthy();
+  expect(trigger.querySelector("svg")).toBeTruthy();
 });
 
 test("validates the update before API, then sends the edited profile and closes the drawer", async () => {
@@ -110,7 +109,25 @@ test("validates the update before API, then sends the edited profile and closes 
   );
 });
 
-test("keeps the drawer open when session refresh settles logged out", async () => {
+test("keeps the edited profile open when session refresh throws and the user remains signed in", async () => {
+  session.value = { user: { ...profile, bio: null } };
+  refreshSession.mockRejectedValueOnce(new Error("Session request failed"));
+  registerEndpoint("/api/profile", {
+    method: "PATCH",
+    handler: () => new Response(null, { status: 204 }),
+  });
+  const { drawer } = await openProfile();
+  const bio = drawer.getByLabelText("Bio") as HTMLTextAreaElement;
+  expect(bio.value).toBe("");
+  await userEvent.type(bio, "New bio");
+  await userEvent.click(drawer.getByRole("button", { name: "Submit" }));
+  await waitFor(() => expect(notify).toHaveBeenCalledWith("Session Unavailable", expect.anything()));
+  expect(notify).not.toHaveBeenCalledWith("Profile Updated");
+  expect(within(document.body).getByRole("dialog", { name: "Update Profile" }).contains(bio)).toBe(true);
+  expect(bio.value).toBe("New bio");
+});
+
+test("removes the signed-in profile without reporting success when session refresh clears the user", async () => {
   refreshSession.mockImplementationOnce(async () => {
     session.value = null;
   });
@@ -119,11 +136,12 @@ test("keeps the drawer open when session refresh settles logged out", async () =
     handler: () => new Response(null, { status: 204 }),
   });
   const { drawer } = await openProfile();
+  expect(within(document.body).getByText("User Information")).toBeTruthy();
   await userEvent.click(drawer.getByRole("button", { name: "Submit" }));
   await waitFor(() => expect(refreshSession).toHaveBeenCalledOnce());
-  expect(
-    within(document.body).getByRole("dialog", { name: "Update Profile" }),
-  ).toBeTruthy();
+  await waitFor(() => expect(within(document.body).queryByRole("dialog", { name: "Update Profile" })).toBeNull());
+  expect(within(document.body).queryByText("User Information")).toBeNull();
+  expect(notify).not.toHaveBeenCalledWith("Profile Updated");
   expect(notify).toHaveBeenCalledWith("Session Unavailable", {
     description:
       "The request completed, but the session could not be refreshed. Please try again.",
