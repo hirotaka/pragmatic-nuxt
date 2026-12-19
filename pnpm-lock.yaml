@@ -352,6 +352,9 @@ importers:
       vue-tsc:
         specifier: ^3.3.14
         version: 3.3.14(typescript@5.9.3)
+      wrangler:
+        specifier: ^4.60.0
+        version: 4.172.1(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(msw@2.15.0(@types/node@24.19.4)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.1.12)
 
   apps/nuxt-content:
     dependencies:
@@ -13125,6 +13128,21 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261210.1': {}
 
+  '@cloudflare/workers-utils@0.63.0(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(msw@2.15.0(@types/node@24.19.4)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.1.12)':
+    dependencies:
+      '@cspotcode/source-map-support': 0.8.1
+      chalk: 5.3.0
+      dotenv: 16.3.1
+      undici: 7.30.2
+    optionalDependencies:
+      vitest: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(happy-dom@21.0.4)(jsdom@31.0.1)(msw@2.15.0(@types/node@24.19.4)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))
+    transitivePeerDependencies:
+      - '@types/node'
+      - '@vitest/coverage-v8'
+      - '@vitest/ui'
+      - msw
+      - vite
+
   '@cloudflare/workers-utils@0.63.0(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.1.12)':
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
@@ -24206,6 +24224,22 @@ snapshots:
 
   min-indent@1.0.1: {}
 
+  miniflare@5.20261207.1(@types/node@24.19.4):
+    dependencies:
+      '@cloudflare/workers-types': 5.20261207.1
+      '@cspotcode/source-map-support': 0.8.1
+      '@types/ws': 8.5.10
+      sharp: 0.35.5(@types/node@24.19.4)
+      undici: 7.30.2
+      workerd: 1.20261207.1
+      ws: 8.23.1
+      youch: 4.1.0-beta.10
+      zod: 4.6.6
+    transitivePeerDependencies:
+      - '@types/node'
+      - bufferutil
+      - utf-8-validate
+
   miniflare@5.20261207.1(@types/node@24.19.5):
     dependencies:
       '@cloudflare/workers-types': 5.20261207.1
@@ -27285,6 +27319,39 @@ snapshots:
       - '@emnapi/runtime'
       - magicast
 
+  sharp@0.35.5(@types/node@24.19.4):
+    dependencies:
+      '@img/colour': 1.1.0
+      detect-libc: 2.1.2
+      semver: 7.8.6
+    optionalDependencies:
+      '@img/sharp-darwin-arm64': 0.35.5
+      '@img/sharp-darwin-x64': 0.35.5
+      '@img/sharp-freebsd-wasm32': 0.35.5
+      '@img/sharp-libvips-darwin-arm64': 1.3.4
+      '@img/sharp-libvips-darwin-x64': 1.3.4
+      '@img/sharp-libvips-linux-arm': 1.3.4
+      '@img/sharp-libvips-linux-arm64': 1.3.4
+      '@img/sharp-libvips-linux-ppc64': 1.3.4
+      '@img/sharp-libvips-linux-riscv64': 1.3.4
+      '@img/sharp-libvips-linux-s390x': 1.3.4
+      '@img/sharp-libvips-linux-x64': 1.3.4
+      '@img/sharp-libvips-linuxmusl-arm64': 1.3.4
+      '@img/sharp-libvips-linuxmusl-x64': 1.3.4
+      '@img/sharp-linux-arm': 0.35.5
+      '@img/sharp-linux-arm64': 0.35.5
+      '@img/sharp-linux-ppc64': 0.35.5
+      '@img/sharp-linux-riscv64': 0.35.5
+      '@img/sharp-linux-s390x': 0.35.5
+      '@img/sharp-linux-x64': 0.35.5
+      '@img/sharp-linuxmusl-arm64': 0.35.5
+      '@img/sharp-linuxmusl-x64': 0.35.5
+      '@img/sharp-webcontainers-wasm32': 0.35.5
+      '@img/sharp-win32-arm64': 0.35.5
+      '@img/sharp-win32-ia32': 0.35.5
+      '@img/sharp-win32-x64': 0.35.5
+      '@types/node': 24.19.4
+
   sharp@0.35.5(@types/node@24.19.5):
     dependencies:
       '@img/colour': 1.1.0
@@ -29474,6 +29541,36 @@ snapshots:
       '@cloudflare/workerd-linux-64': 1.20261207.1
       '@cloudflare/workerd-linux-arm64': 1.20261207.1
       '@cloudflare/workerd-windows-64': 1.20261207.1
+
+  wrangler@4.172.1(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(msw@2.15.0(@types/node@24.19.4)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.1.12):
+    dependencies:
+      '@cloudflare/kv-asset-handler': 0.5.1
+      '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261207.1)
+      '@cloudflare/workers-types': 5.20261207.1
+      '@cloudflare/workers-utils': 0.63.0(@types/node@24.19.4)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(msw@2.15.0(@types/node@24.19.4)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.1.12)
+      '@cspotcode/source-map-support': 0.8.1
+      '@types/yargs': 17.0.24
+      cloudflare: 5.2.0
+      devtools-protocol: 0.0.1182435
+      esbuild: 0.28.2
+      miniflare: 5.20261207.1(@types/node@24.19.4)
+      path-to-regexp: 6.3.0
+      undici: 7.30.2
+      unenv: 2.0.0-rc.24
+      workerd: 1.20261207.1
+    optionalDependencies:
+      fsevents: 2.3.3
+    transitivePeerDependencies:
+      - '@types/node'
+      - '@vitest/coverage-v8'
+      - '@vitest/ui'
+      - bufferutil
+      - encoding
+      - kerberos
+      - msw
+      - utf-8-validate
+      - vite
+      - vitest
 
   wrangler@4.172.1(@types/node@24.19.5)(@vitest/coverage-v8@4.1.12)(@vitest/ui@4.1.12)(msw@2.15.0(@types/node@24.19.5)(typescript@5.9.3))(vite@8.4.1(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.2)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.1.12):
     dependencies:

@@ -4,6 +4,13 @@ import tailwindcss from '@tailwindcss/vite'
 import { privateHeaders } from './server/utils/private-headers'
 
 const dataDir = process.env.NUXT_HUB_DIR || '.data'
+const isCloudflareBuild = process.env.NITRO_PRESET === 'cloudflare_module'
+const preset = isCloudflareBuild ? 'cloudflare_module' : 'node-server'
+const databaseId = process.env.D1_DATABASE_ID?.trim()
+const bucketName = process.env.R2_BUCKET_NAME?.trim()
+
+if (isCloudflareBuild && !databaseId) throw new Error('D1_DATABASE_ID is required for a Cloudflare build')
+if (isCloudflareBuild && !bucketName) throw new Error('R2_BUCKET_NAME is required for a Cloudflare build')
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -75,6 +82,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-04-01',
 
   nitro: {
+    preset,
     experimental: {
       openAPI: true
     }
@@ -82,14 +90,17 @@ export default defineNuxtConfig({
 
   hub: {
     dir: dataDir,
-    hosting: 'node-server',
+    hosting: preset,
     db: {
       dialect: 'sqlite',
-      driver: 'libsql',
-      connection: { url: pathToFileURL(resolve(dataDir, 'sqlite.db')).href, authToken: '' },
-      applyMigrationsDuringBuild: false
+      applyMigrationsDuringBuild: false,
+      ...(isCloudflareBuild
+        ? { driver: 'd1', connection: { databaseId } }
+        : { driver: 'libsql', connection: { url: pathToFileURL(resolve(dataDir, 'sqlite.db')).href, authToken: '' } })
     },
-    blob: { driver: 'fs', dir: join(dataDir, 'blob') }
+    blob: isCloudflareBuild
+      ? { driver: 'cloudflare-r2', bucketName, binding: 'BLOB' }
+      : { driver: 'fs', dir: join(dataDir, 'blob') }
   },
 
   vite: {

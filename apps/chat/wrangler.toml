@@ -1,0 +1,3 @@
+name = "pragmatic-nuxt-chat"
+workers_dev = false
+preview_urls = false
