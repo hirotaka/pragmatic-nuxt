@@ -233,7 +233,7 @@ importers:
         version: 3.0.253(zod@4.6.7)
       '@ai-sdk/vue':
         specifier: ^3.0.339
-        version: 3.0.341(@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))(zod@4.6.7)
+        version: 3.0.348(@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))(zod@4.6.7)
       '@iconify-json/logos':
         specifier: ^1.2.21
         version: 1.2.21
@@ -1711,8 +1711,8 @@ packages:
     resolution: {integrity: sha512-5lWq7zSfRaU5ylDESn3sDQjgGl2AI1vjZKO/6JY3aFW70ct4zcP1kN+ZUYOuTXr28fVsYbyu2YFhddLdIgQFZQ==}
     engines: {node: '>=18'}
 
-  '@ai-sdk/vue@3.0.341':
-    resolution: {integrity: sha512-MK44KH5P/mBgPr3rF0vtmjKwpgJ8m5bEm8WXiTvfLXnitogU0PkTtDhQ2CRU9+rpYLfS8S37/j+dqSmf1fuj1g==}
+  '@ai-sdk/vue@3.0.348':
+    resolution: {integrity: sha512-qGbLMjRjFnzB0p8QnCq7z3RgJRq7B1J7l5i+DrJ2eje0mwm5Bc64NEPuOi0KvzZ+q3/ky5wtNAdfiLw1ZRwSvA==}
     engines: {node: '>=18'}
     peerDependencies:
       vue: 3.5.47
@@ -6393,6 +6393,12 @@ packages:
 
   ai@6.0.341:
     resolution: {integrity: sha512-6/4j/uT+UUHhgDl+aOGt8KXk1/EkutLjoB5TydvUtkBbCX6BUuR4FNUMqrVqFQLtWe1ZlHI2qt/rgsDQVYrRnQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      zod: ^3.25.76 || ^4.1.8
+
+  ai@6.0.348:
+    resolution: {integrity: sha512-V1o6keG2fd65vz4pyx+Vgdsj/IiUM2c78Yk+sRrd1avOQaIb37ZTZpJvLvA49ibPYBWEp8jbWpUJdMOmDW9dFA==}
     engines: {node: '>=18'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -12571,10 +12577,10 @@ snapshots:
     dependencies:
       json-schema: 0.4.0
 
-  '@ai-sdk/vue@3.0.341(@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))(zod@4.6.7)':
+  '@ai-sdk/vue@3.0.348(@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
-      ai: 6.0.341(zod@4.6.7)
+      ai: 6.0.348(zod@4.6.7)
       swrv: 1.3.0(@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))
       vue: 3.5.47(typescript@5.9.3)
     transitivePeerDependencies:
@@ -20910,6 +20916,14 @@ snapshots:
   ai@6.0.341(zod@4.6.7):
     dependencies:
       '@ai-sdk/gateway': 3.0.246(zod@4.6.7)
+      '@ai-sdk/provider': 3.0.19
+      '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
+      '@opentelemetry/api': 1.10.0
+      zod: 4.6.7
+
+  ai@6.0.348(zod@4.6.7):
+    dependencies:
+      '@ai-sdk/gateway': 3.0.253(zod@4.6.7)
       '@ai-sdk/provider': 3.0.19
       '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
       '@opentelemetry/api': 1.10.0
