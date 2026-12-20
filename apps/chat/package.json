@@ -8,6 +8,7 @@
     "build": "nuxt build",
     "build:cloudflare": "NITRO_PRESET=cloudflare_module nuxt build",
     "deploy:cloudflare": "wrangler d1 migrations apply DB --config .output/server/wrangler.json --remote && wrangler deploy --config .output/server/wrangler.json --keep-vars --no-experimental-provision",
+    "deploy:cloudflare:preview": "wrangler d1 migrations apply pragmatic-nuxt-chat-preview --config .output/server/wrangler.json --remote && wrangler preview --config .output/server/wrangler.json",
     "dev": "nuxt dev",
     "preview": "nuxt preview",
     "lint": "eslint .",
