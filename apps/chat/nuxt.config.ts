@@ -4,6 +4,27 @@ import tailwindcss from '@tailwindcss/vite'
 import { privateHeaders } from './server/utils/private-headers'
 
 const dataDir = process.env.NUXT_HUB_DIR || '.data'
+const isCloudflareBuild = process.env.NITRO_PRESET === 'cloudflare_module'
+const isPreviewBuild = isCloudflareBuild && (process.env.WORKERS_CI_BRANCH || 'main') !== 'main'
+const preset = isCloudflareBuild ? 'cloudflare_module' : 'node-server'
+const databaseVariable = isPreviewBuild ? 'PREVIEW_D1_DATABASE_ID' : 'D1_DATABASE_ID'
+const bucketVariable = isPreviewBuild ? 'PREVIEW_R2_BUCKET_NAME' : 'R2_BUCKET_NAME'
+const databaseId = process.env[databaseVariable]?.trim()
+const bucketName = process.env[bucketVariable]?.trim()
+
+if (isCloudflareBuild && !databaseId) throw new Error(`${databaseVariable} is required for a Cloudflare build`)
+if (isCloudflareBuild && !bucketName) throw new Error(`${bucketVariable} is required for a Cloudflare build`)
+
+const previewDatabase = { binding: 'DB', database_id: databaseId, database_name: 'pragmatic-nuxt-chat-preview' }
+
+// Worker Previews do not inherit production storage bindings.
+const previewWrangler = {
+  d1_databases: [previewDatabase],
+  previews: {
+    d1_databases: [previewDatabase],
+    r2_buckets: [{ binding: 'BLOB', bucket_name: bucketName }]
+  }
+}
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -75,6 +96,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-04-01',
 
   nitro: {
+    preset,
+    cloudflare: isPreviewBuild ? { wrangler: previewWrangler } : undefined,
     experimental: {
       openAPI: true
     }
@@ -82,14 +105,17 @@ export default defineNuxtConfig({
 
   hub: {
     dir: dataDir,
-    hosting: 'node-server',
+    hosting: preset,
     db: {
       dialect: 'sqlite',
-      driver: 'libsql',
-      connection: { url: pathToFileURL(resolve(dataDir, 'sqlite.db')).href, authToken: '' },
-      applyMigrationsDuringBuild: false
+      applyMigrationsDuringBuild: false,
+      ...(isCloudflareBuild
+        ? { driver: 'd1', connection: { databaseId } }
+        : { driver: 'libsql', connection: { url: pathToFileURL(resolve(dataDir, 'sqlite.db')).href, authToken: '' } })
     },
-    blob: { driver: 'fs', dir: join(dataDir, 'blob') }
+    blob: isCloudflareBuild
+      ? { driver: 'cloudflare-r2', bucketName, binding: 'BLOB' }
+      : { driver: 'fs', dir: join(dataDir, 'blob') }
   },
 
   vite: {
