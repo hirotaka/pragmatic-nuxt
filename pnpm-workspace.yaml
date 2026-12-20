@@ -28,7 +28,7 @@ overrides:
   node-forge: "1.4.4"
   picomatch: "4.0.7"
   qs: "6.17.2"
-  srvx: "1.0.8"
+  srvx: "1.0.10"
   yaml: "2.9.1"
   "@eslint/config-inspector@1.4.2>h3": "2.0.8"
   "nuxt-auth-utils@0.5.29>h3": "1.15.11"
