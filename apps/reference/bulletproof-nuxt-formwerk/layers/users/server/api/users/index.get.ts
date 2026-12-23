@@ -1,29 +1,11 @@
-import { createUserRepository } from "~users/server/repository/userRepository";
+import { createUserRepository } from "#layers/users/server/repository/userRepository";
 
-export default defineEventHandler(async (event) => {
-  const session = await getUserSession(event);
+export default defineAuthenticatedEventHandler(async (event, sessionUser) => {
+  assertAdmin(sessionUser);
 
-  if (!session?.user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Unauthorized",
-    });
-  }
+  const userRepository = createUserRepository();
 
-  const sessionUser = session.user as SessionUser;
+  const users = await userRepository.findAllByTeamId(sessionUser.teamId as string);
 
-  if (sessionUser.role !== "ADMIN") {
-    throw createError({
-      statusCode: 403,
-      statusMessage: "Forbidden - Admin access required",
-    });
-  }
-
-  const userRepository = await createUserRepository(event);
-
-  const users = await userRepository.findAll(sessionUser.teamId as string);
-
-  return {
-    data: users,
-  };
+  return users.map(serializeUser);
 });

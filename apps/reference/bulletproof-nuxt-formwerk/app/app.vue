@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import "vue-sonner/style.css";
+
 useHead({
   titleTemplate: (titleChunk) => {
     return titleChunk ? `${titleChunk} | Bulletproof Nuxt` : "Bulletproof Nuxt";
@@ -8,10 +10,17 @@ useHead({
 
 <template>
   <div>
+    <NuxtLoadingIndicator
+      color="var(--primary)"
+      error-color="var(--destructive)"
+    />
     <NuxtRouteAnnouncer />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-    <UNotifications />
+    <Toaster
+      close-button
+      position="top-right"
+    />
   </div>
 </template>

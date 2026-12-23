@@ -1,64 +1,61 @@
 <script setup lang="ts">
-import { useLogin } from "~auth/app/composables/useLogin";
-import { loginInputSchema, type LoginInput } from "~auth/shared/schemas";
+import { useForm } from "@formwerk/core";
 
-const emit = defineEmits<{
-  success: [];
-}>();
-
-const login = useLogin({
-  onSuccess: () => {
-    emit("success");
-  },
+const emit = defineEmits<{ success: [] }>();
+const login = useLogin();
+const form = useForm({
+  schema: loginInputSchema,
+  disableHtmlValidation: true,
+  scrollToInvalidFieldOnSubmit: false,
+  initialValues: { email: "", password: "" },
 });
 
-const handleSubmit = async (values: Record<string, unknown>) => {
+const { handleSubmit, isSubmitting } = useFormSubmission(form.handleSubmit(async (data) => {
   try {
-    await login.mutate(values as LoginInput);
+    await login(data.toObject());
   }
   catch {
-    // Error is already handled in the composable via notification
+    // The request or session owner reports the failure.
+    return;
   }
-};
+  emit("success");
+}));
 </script>
 
 <template>
-  <div>
-    <UForm
-      :schema="loginInputSchema"
-      @submit="handleSubmit"
+  <form
+    :id="form.formProps.id"
+    novalidate
+    class="flex flex-col gap-6"
+    @submit="handleSubmit"
+  >
+    <FieldGroup class="gap-6">
+      <FormTextField
+        name="email"
+        label="Email Address"
+        type="email"
+        :locked="isSubmitting"
+      />
+      <FormTextField
+        name="password"
+        label="Password"
+        type="password"
+        :locked="isSubmitting"
+      />
+    </FieldGroup>
+
+    <Button
+      :disabled="isSubmitting"
+      :aria-busy="isSubmitting"
+      type="submit"
+      class="w-full"
     >
-      <template #default>
-        <UInput
-          name="email"
-          type="email"
-          label="Email Address"
-        />
-        <UInput
-          name="password"
-          type="password"
-          label="Password"
-        />
-        <div>
-          <UButton
-            :is-loading="login.isPending.value"
-            type="submit"
-            class="w-full"
-          >
-            Log in
-          </UButton>
-        </div>
-      </template>
-    </UForm>
-    <div class="mt-2 flex items-center justify-end">
-      <div class="text-sm">
-        <NuxtLink
-          to="/auth/register"
-          class="font-medium text-blue-600 hover:text-blue-500"
-        >
-          Register
-        </NuxtLink>
-      </div>
-    </div>
-  </div>
+      <Spinner
+        v-if="isSubmitting"
+        data-icon="inline-start"
+        aria-hidden="true"
+      />
+      Log in
+    </Button>
+  </form>
 </template>

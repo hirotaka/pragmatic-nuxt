@@ -1,23 +1,7 @@
-import { createDiscussionRepository } from "~discussions/server/repository/discussionRepository";
+import { createDiscussionRepository } from "#layers/discussions/server/repository/discussionRepository";
 
-export default defineEventHandler(async (event) => {
-  const session = await getUserSession(event);
-
-  if (!session?.user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Unauthorized",
-    });
-  }
-
-  const sessionUser = session.user as SessionUser;
-
-  if (!sessionUser.teamId) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "User must belong to a team",
-    });
-  }
+export default defineAuthenticatedEventHandler(async (event, sessionUser) => {
+  assertDiscussionTeamMember(sessionUser);
 
   const id = getRouterParam(event, "id");
 
@@ -28,9 +12,9 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const discussionRepository = await createDiscussionRepository(event);
+  const discussionRepository = createDiscussionRepository();
 
-  const existingDiscussion = await discussionRepository.findByIdAndTeam(id, sessionUser.teamId);
+  const existingDiscussion = await discussionRepository.findByIdAndTeamId(id, sessionUser.teamId);
 
   if (!existingDiscussion) {
     throw createError({
@@ -39,14 +23,12 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  if (existingDiscussion.authorId !== sessionUser.id) {
-    throw createError({
-      statusCode: 403,
-      statusMessage: "Forbidden - Only the author can delete this discussion",
-    });
+  assertDiscussionAuthor(sessionUser, existingDiscussion, "delete");
+
+  const deleted = await discussionRepository.delete(id, sessionUser.teamId);
+  if (!deleted) {
+    throw createError({ statusCode: 404, statusMessage: "Discussion not found" });
   }
 
-  await discussionRepository.delete(id);
-
-  return { success: true };
+  setResponseStatus(event, 204);
 });
