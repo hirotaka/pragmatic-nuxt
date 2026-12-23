@@ -1,19 +1,23 @@
-import type { H3Event } from "h3";
-import type {
-  Discussion,
-  PaginatedDiscussions,
-} from "~discussions/shared/types";
-import { discussions, users } from "~~/db/schema";
+import { db } from "@nuxthub/db";
+import { discussions } from "@nuxthub/db/schema";
 import { eq, and, desc, sql } from "drizzle-orm";
 
-export const createDiscussionRepository = async (event: H3Event) => {
-  const db = await useDb(event);
+export type DiscussionRecord = typeof discussions.$inferSelect;
 
-  const findAll = async (params: {
+export type DiscussionWithAuthorRecord = DiscussionRecord & {
+  author: {
+    id: string;
+    firstName: string;
+    lastName: string;
+  };
+};
+
+export const createDiscussionRepository = () => {
+  const findAllByTeamId = async (params: {
     teamId: string;
     page: number;
     limit: number;
-  }): Promise<PaginatedDiscussions> => {
+  }): Promise<PaginatedResult<DiscussionWithAuthorRecord>> => {
     const { teamId, page, limit } = params;
     const offset = (page - 1) * limit;
 
@@ -40,8 +44,10 @@ export const createDiscussionRepository = async (event: H3Event) => {
 
     const total = totalResult[0]?.count ?? 0;
 
+    const totalPages = Math.ceil(total / limit);
+
     return {
-      data: results.map((discussion: typeof results[number]) => ({
+      items: results.map((discussion: typeof results[number]) => ({
         id: discussion.id,
         title: discussion.title,
         body: discussion.body,
@@ -55,12 +61,13 @@ export const createDiscussionRepository = async (event: H3Event) => {
         page,
         limit,
         total,
-        totalPages: Math.ceil(total / limit),
+        totalPages,
+        hasMore: page < totalPages,
       },
     };
   };
 
-  const findById = async (id: string): Promise<Discussion | null> => {
+  const findById = async (id: string): Promise<DiscussionWithAuthorRecord | null> => {
     const result = await db.query.discussions.findFirst({
       where: eq(discussions.id, id),
       with: {
@@ -88,10 +95,10 @@ export const createDiscussionRepository = async (event: H3Event) => {
     };
   };
 
-  const findByIdAndTeam = async (
+  const findByIdAndTeamId = async (
     id: string,
     teamId: string,
-  ): Promise<Discussion | null> => {
+  ): Promise<DiscussionWithAuthorRecord | null> => {
     const result = await db.query.discussions.findFirst({
       where: and(eq(discussions.id, id), eq(discussions.teamId, teamId)),
       with: {
@@ -124,80 +131,44 @@ export const createDiscussionRepository = async (event: H3Event) => {
     body: string;
     authorId: string;
     teamId: string;
-  }): Promise<Discussion> => {
+  }): Promise<DiscussionRecord> => {
     const [discussion] = await db.insert(discussions).values(data).returning();
-
     if (!discussion) {
       throw new Error("Failed to create discussion");
     }
-
-    const author = await db.query.users.findFirst({
-      where: eq(users.id, discussion.authorId),
-      columns: {
-        id: true,
-        firstName: true,
-        lastName: true,
-      },
-    });
-
-    return {
-      id: discussion.id,
-      title: discussion.title,
-      body: discussion.body,
-      authorId: discussion.authorId,
-      teamId: discussion.teamId,
-      createdAt: discussion.createdAt,
-      updatedAt: discussion.updatedAt,
-      author: author!,
-    };
+    return discussion;
   };
 
   const update = async (
     id: string,
+    teamId: string,
     data: {
       title?: string;
       body?: string;
     },
-  ): Promise<Discussion> => {
-    const [discussion] = await db
+  ): Promise<boolean> => {
+    const [updated] = await db
       .update(discussions)
       .set(data)
-      .where(eq(discussions.id, id))
-      .returning();
+      .where(and(eq(discussions.id, id), eq(discussions.teamId, teamId)))
+      .returning({ id: discussions.id });
 
-    if (!discussion) {
-      throw new Error("Failed to update discussion");
-    }
-
-    const author = await db.query.users.findFirst({
-      where: eq(users.id, discussion.authorId),
-      columns: {
-        id: true,
-        firstName: true,
-        lastName: true,
-      },
-    });
-
-    return {
-      id: discussion.id,
-      title: discussion.title,
-      body: discussion.body,
-      authorId: discussion.authorId,
-      teamId: discussion.teamId,
-      createdAt: discussion.createdAt,
-      updatedAt: discussion.updatedAt,
-      author: author!,
-    };
+    return Boolean(updated);
   };
 
-  const remove = async (id: string): Promise<void> => {
-    await db.delete(discussions).where(eq(discussions.id, id));
+  const remove = async (id: string, teamId: string): Promise<boolean> => {
+    const [deleted] = await db
+      .delete(discussions)
+      .where(and(eq(discussions.id, id), eq(discussions.teamId, teamId)))
+      .returning({ id: discussions.id });
+
+    return Boolean(deleted);
   };
 
   return {
-    findAll,
+    findAllByTeamId,
     findById,
-    findByIdAndTeam,
+    findByIdAndTeamId,
     create,
     update,
     delete: remove,

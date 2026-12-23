@@ -16,23 +16,21 @@ The showcases combine Nuxt and related libraries in working applications. Develo
 
 | App | Description | Key Libraries | Demo |
 | ---------- | ------------- | --------------- | ------ |
-| [bulletproof-nuxt](apps/bulletproof-nuxt) | Nuxt full-stack business app | Nuxt Layers, shadcn-vue, Regle, Zod v4, Drizzle ORM | [Live](https://bulletproof-nuxt.pages.dev) |
+| [bulletproof-nuxt](apps/bulletproof-nuxt) | A simple, scalable architecture for full-stack Nuxt applications | Nuxt Layers, shadcn-vue, Regle, Zod v4, Drizzle ORM | [Live](https://bulletproof-nuxt.pages.dev) |
 | [nuxt-content](apps/nuxt-content) | Content-driven Nuxt app with docs, blog, pricing, and changelog | Nuxt Content, MDC, shadcn-vue | [Live](https://nuxt-content.stackhacker.io/) |
 | [chat](apps/chat) | AI chat app | AI SDK, NuxtHub | - |
 
 ### Reference Apps
 
-Reference Apps preserve earlier implementations and experiments so we can revisit our decisions and learn from the code.
-
 | App | Description | Key Libraries | Demo |
 | ---------- | ------------- | --------------- | ------ |
 | [reference/bulletproof-vue-vite](apps/reference/bulletproof-vue-vite) | Vue SPA (direct port from React) | Vue Router, TanStack Query, Pinia | [Live](https://bulletproof-vue.pages.dev) |
-| [reference/bulletproof-nuxt-veevalidate](apps/reference/bulletproof-nuxt-veevalidate) | Nuxt full-stack VeeValidate legacy reference | VeeValidate, Zod v3 | - |
-| [reference/bulletproof-nuxt-tanstack-form](apps/reference/bulletproof-nuxt-tanstack-form) | Nuxt full-stack TanStack Form comparison | TanStack Form, Zod v4 | - |
-| [reference/bulletproof-nuxt-formwerk](apps/reference/bulletproof-nuxt-formwerk) | Nuxt full-stack Formwerk comparison | Formwerk, Zod v4 | - |
-| [reference/bulletproof-nuxt-pinia-colada](apps/reference/bulletproof-nuxt-pinia-colada) | Nuxt full-stack Pinia Colada comparison | Pinia Colada, Nuxt | - |
-| [reference/bulletproof-nuxt-tanstack-query](apps/reference/bulletproof-nuxt-tanstack-query) | Nuxt full-stack TanStack Query reference | Nuxt Query, TanStack Query | - |
-| [reference/bulletproof-nuxt-original-ui](apps/reference/bulletproof-nuxt-original-ui) | Nuxt port of the original Bulletproof React UI composition | Nuxt Layers, Regle, Reka UI | - |
+| [reference/bulletproof-nuxt-veevalidate](apps/reference/bulletproof-nuxt-veevalidate) | Earlier form implementation | VeeValidate, Zod v3 | - |
+| [reference/bulletproof-nuxt-tanstack-form](apps/reference/bulletproof-nuxt-tanstack-form) | Form handling comparison | TanStack Form, Zod v4 | - |
+| [reference/bulletproof-nuxt-formwerk](apps/reference/bulletproof-nuxt-formwerk) | Form handling comparison | Formwerk, Zod v4 | - |
+| [reference/bulletproof-nuxt-pinia-colada](apps/reference/bulletproof-nuxt-pinia-colada) | Server-state comparison | Pinia Colada | - |
+| [reference/bulletproof-nuxt-tanstack-query](apps/reference/bulletproof-nuxt-tanstack-query) | Server-state comparison | Nuxt Query, TanStack Query | - |
+| [reference/bulletproof-nuxt-original-ui](apps/reference/bulletproof-nuxt-original-ui) | Port of the original Bulletproof React UI composition | Nuxt Layers, Regle, Reka UI | - |
 
 ## 🤝 Contributing
 

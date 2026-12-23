@@ -1,39 +1,30 @@
 # 🛡️  Bulletproof Nuxt
 
-A Nuxt full-stack business application built with local layers.
+A simple, scalable architecture for full-stack Nuxt applications.
 
-## 🛠️  Tech Stack
+Inspired by [Bulletproof React](https://github.com/alan2207/bulletproof-react), Bulletproof Nuxt shows how to organize features into Nuxt layers so the code stays easy to understand and change as the app grows. Use the app and its docs as a reference for your own project.
 
-- Nuxt 4 + Nuxt Layers
-- Tailwind CSS + shadcn-vue / Reka UI
-- Regle + Zod v4
-- NuxtHub SQLite + Drizzle ORM, with optional PostgreSQL
-- Nuxt Auth Utils
-- Vitest + Playwright
+## 🚀 Run locally
 
-## 🚀 Get Started
+Copy `.env.example` to `.env` and set `NUXT_APP_SECRET` to the output of `openssl rand -hex 32`.
 
-Requires Node.js 22+ and pnpm.
-
-```bash
-git clone https://github.com/hirotaka/pragmatic-nuxt.git
-cd pragmatic-nuxt/apps/bulletproof-nuxt
-cp .env.example .env
+```sh
 pnpm install
 pnpm db:migrate
+pnpm db:seed
 pnpm dev
 ```
 
-### Development and Builds
+Local demo account: `admin@example.com` / `password123`.
 
-Use `pnpm db:seed` for optional local demo data. `pnpm build` builds the Cloudflare Production or Preview target; see [Deployment](../../docs/bulletproof-nuxt/deployment.md).
+## Testing
 
-### Testing
+For Playwright. Before the first E2E run, install Chromium with `pnpm exec playwright install chromium`.
 
-- `pnpm test:unit`: Node and Nuxt-runtime tests.
-- `pnpm test:e2e:ci`: Build and run the isolated Playwright lifecycle.
-
-Database-backed tests use isolated SQLite, not the development database or D1. Do not overlap tests with Nuxt build or prepare commands. See [Testing](../../docs/bulletproof-nuxt/testing.md) for test placement and database constraints.
+```sh
+pnpm test:unit
+pnpm test:e2e:ci
+```
 
 ## 📚 Documentation
 
@@ -47,5 +38,4 @@ Database-backed tests use isolated SQLite, not the development database or D1. D
 - [⚠️ Error Handling](../../docs/bulletproof-nuxt/error-handling.md)
 - [🔐 Security](../../docs/bulletproof-nuxt/security.md)
 - [🚄 Performance](../../docs/bulletproof-nuxt/performance.md)
-- [🌐 Deployment](../../docs/bulletproof-nuxt/deployment.md)
 - [📚 Additional Resources](../../docs/bulletproof-nuxt/additional-resources.md)

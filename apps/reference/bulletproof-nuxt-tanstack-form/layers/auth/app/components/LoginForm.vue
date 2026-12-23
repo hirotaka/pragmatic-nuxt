@@ -1,64 +1,118 @@
 <script setup lang="ts">
-import { useLogin } from "~auth/app/composables/useLogin";
-import { loginInputSchema, type LoginInput } from "~auth/shared/schemas";
+import { useForm } from "@tanstack/vue-form";
 
 const emit = defineEmits<{
   success: [];
 }>();
 
-const login = useLogin({
-  onSuccess: () => {
+const login = useLogin();
+
+const defaultValues: LoginFormState = {
+  email: "",
+  password: "",
+};
+const form = useForm({
+  defaultValues,
+  validators: { onChange: loginInputSchema },
+  onSubmit: async ({ value }) => {
+    await login(loginInputSchema.parse(value));
     emit("success");
   },
 });
+const isSubmitting = form.useSelector(state => state.isSubmitting);
+const hasSubmitAttempt = form.useSelector(state => state.submissionAttempts > 0);
 
-const handleSubmit = async (values: Record<string, unknown>) => {
+async function handleSubmit() {
+  if (form.state.isSubmitting) return;
   try {
-    await login.mutate(values as LoginInput);
+    await form.handleSubmit();
   }
   catch {
-    // Error is already handled in the composable via notification
+    // The request or session owner reports the failure.
   }
-};
+}
 </script>
 
 <template>
-  <div>
-    <UForm
-      :schema="loginInputSchema"
-      @submit="handleSubmit"
-    >
-      <template #default>
-        <UInput
-          name="email"
-          type="email"
-          label="Email Address"
-        />
-        <UInput
-          name="password"
-          type="password"
-          label="Password"
-        />
-        <div>
-          <UButton
-            :is-loading="login.isPending.value"
-            type="submit"
-            class="w-full"
-          >
-            Log in
-          </UButton>
-        </div>
-      </template>
-    </UForm>
-    <div class="mt-2 flex items-center justify-end">
-      <div class="text-sm">
-        <NuxtLink
-          to="/auth/register"
-          class="font-medium text-blue-600 hover:text-blue-500"
+  <form
+    novalidate
+    class="flex flex-col gap-6"
+    @submit.prevent="handleSubmit"
+  >
+    <FieldGroup class="gap-6">
+      <form.Field
+        v-slot="{ field }"
+        name="email"
+      >
+        <Field
+          :data-invalid="showFormFieldError(field.state.meta, hasSubmitAttempt) ? 'true' : undefined"
+          :data-disabled="isSubmitting ? 'true' : undefined"
         >
-          Register
-        </NuxtLink>
-      </div>
-    </div>
-  </div>
+          <FieldLabel for="email">
+            Email Address
+          </FieldLabel>
+          <Input
+            id="email"
+            :model-value="field.state.value"
+            name="email"
+            type="email"
+            :disabled="isSubmitting"
+            :aria-invalid="showFormFieldError(field.state.meta, hasSubmitAttempt) ? 'true' : undefined"
+            :aria-describedby="showFormFieldError(field.state.meta, hasSubmitAttempt) ? 'email-error' : undefined"
+            @blur="validateFormFieldOnBlur(field)"
+            @update:model-value="field.handleChange(String($event))"
+          />
+          <FieldError
+            v-if="showFormFieldError(field.state.meta, hasSubmitAttempt)"
+            id="email-error"
+            :errors="field.state.meta.errors"
+          />
+        </Field>
+      </form.Field>
+
+      <form.Field
+        v-slot="{ field }"
+        name="password"
+      >
+        <Field
+          :data-invalid="showFormFieldError(field.state.meta, hasSubmitAttempt) ? 'true' : undefined"
+          :data-disabled="isSubmitting ? 'true' : undefined"
+        >
+          <FieldLabel for="password">
+            Password
+          </FieldLabel>
+          <Input
+            id="password"
+            :model-value="field.state.value"
+            name="password"
+            type="password"
+            :disabled="isSubmitting"
+            :aria-invalid="showFormFieldError(field.state.meta, hasSubmitAttempt) ? 'true' : undefined"
+            :aria-describedby="showFormFieldError(field.state.meta, hasSubmitAttempt) ? 'password-error' : undefined"
+            @blur="validateFormFieldOnBlur(field)"
+            @update:model-value="field.handleChange(String($event))"
+          />
+          <FieldError
+            v-if="showFormFieldError(field.state.meta, hasSubmitAttempt)"
+            id="password-error"
+            :errors="field.state.meta.errors"
+          />
+        </Field>
+      </form.Field>
+    </FieldGroup>
+
+    <Button
+      :disabled="isSubmitting"
+      :aria-busy="isSubmitting"
+      type="submit"
+      class="w-full"
+    >
+      <Spinner
+        v-if="isSubmitting"
+        data-icon="inline-start"
+        aria-hidden="true"
+      />
+      Log in
+    </Button>
+  </form>
 </template>
