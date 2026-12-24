@@ -1,23 +1,7 @@
-import { createDiscussionRepository } from "~discussions/server/repository/discussionRepository";
+import { createDiscussionRepository } from "#layers/discussions/server/repository/discussionRepository";
 
-export default defineEventHandler(async (event) => {
-  const session = await getUserSession(event);
-
-  if (!session?.user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Unauthorized",
-    });
-  }
-
-  const sessionUser = session.user as SessionUser;
-
-  if (!sessionUser.teamId) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "User must belong to a team",
-    });
-  }
+export default defineAuthenticatedEventHandler(async (event, sessionUser) => {
+  assertDiscussionTeamMember(sessionUser);
 
   const id = getRouterParam(event, "id");
 
@@ -28,9 +12,9 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const discussionRepository = await createDiscussionRepository(event);
+  const discussionRepository = createDiscussionRepository();
 
-  const discussion = await discussionRepository.findByIdAndTeam(id, sessionUser.teamId);
+  const discussion = await discussionRepository.findByIdAndTeamId(id, sessionUser.teamId);
 
   if (!discussion) {
     throw createError({
@@ -39,5 +23,5 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  return { discussion };
+  return serializeDiscussion(discussion);
 });

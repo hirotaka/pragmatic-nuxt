@@ -1,8 +1,8 @@
-import type { H3Event } from "h3";
-import { users } from "~~/db/schema";
-import { eq, desc } from "drizzle-orm";
+import { db } from "@nuxthub/db";
+import { users } from "@nuxthub/db/schema";
+import { and, desc, eq, ne } from "drizzle-orm";
 
-export interface User {
+export interface UserRecord {
   id: string;
   email: string;
   firstName: string;
@@ -13,14 +13,12 @@ export interface User {
   createdAt: Date;
 }
 
-export interface UserWithPassword extends User {
+export interface UserWithPasswordRecord extends UserRecord {
   password: string;
 }
 
-export const createUserRepository = async (event: H3Event) => {
-  const db = await useDb(event);
-
-  const findByEmail = async (email: string): Promise<UserWithPassword | null> => {
+export const createUserRepository = () => {
+  const findByEmail = async (email: string): Promise<UserWithPasswordRecord | null> => {
     const result = await db.query.users.findFirst({
       where: eq(users.email, email),
     });
@@ -40,7 +38,7 @@ export const createUserRepository = async (event: H3Event) => {
     };
   };
 
-  const findById = async (id: string): Promise<User | null> => {
+  const findById = async (id: string): Promise<UserRecord | null> => {
     const result = await db.query.users.findFirst({
       where: eq(users.id, id),
     });
@@ -59,7 +57,16 @@ export const createUserRepository = async (event: H3Event) => {
     };
   };
 
-  const findAll = async (teamId: string): Promise<User[]> => {
+  const emailExistsForOtherUser = async (email: string, userId: string): Promise<boolean> => {
+    const result = await db.query.users.findFirst({
+      columns: { id: true },
+      where: and(eq(users.email, email), ne(users.id, userId)),
+    });
+
+    return Boolean(result);
+  };
+
+  const findAllByTeamId = async (teamId: string): Promise<UserRecord[]> => {
     const results = await db.query.users.findMany({
       where: eq(users.teamId, teamId),
       orderBy: [desc(users.createdAt)],
@@ -84,7 +91,7 @@ export const createUserRepository = async (event: H3Event) => {
     password: string;
     teamId: string;
     role?: "ADMIN" | "USER";
-  }): Promise<User> => {
+  }): Promise<UserRecord> => {
     const [user] = await db
       .insert(users)
       .values({
@@ -121,37 +128,30 @@ export const createUserRepository = async (event: H3Event) => {
       lastName?: string;
       bio?: string;
     },
-  ): Promise<User> => {
-    const [user] = await db
+  ): Promise<boolean> => {
+    const [updated] = await db
       .update(users)
       .set(data)
       .where(eq(users.id, id))
-      .returning();
+      .returning({ id: users.id });
 
-    if (!user) {
-      throw new Error("Failed to update user");
-    }
-
-    return {
-      id: user.id,
-      email: user.email,
-      firstName: user.firstName,
-      lastName: user.lastName,
-      bio: user.bio ?? undefined,
-      role: user.role as "ADMIN" | "USER",
-      teamId: user.teamId,
-      createdAt: user.createdAt,
-    };
+    return Boolean(updated);
   };
 
-  const remove = async (id: string): Promise<void> => {
-    await db.delete(users).where(eq(users.id, id));
+  const remove = async (id: string, teamId: string): Promise<boolean> => {
+    const [deleted] = await db
+      .delete(users)
+      .where(and(eq(users.id, id), eq(users.teamId, teamId)))
+      .returning({ id: users.id });
+
+    return Boolean(deleted);
   };
 
   return {
     findByEmail,
     findById,
-    findAll,
+    emailExistsForOtherUser,
+    findAllByTeamId,
     create,
     update,
     delete: remove,

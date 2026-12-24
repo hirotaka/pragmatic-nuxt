@@ -1,24 +1,7 @@
-import { createDiscussionInputSchema } from "~discussions/shared/schemas";
-import { createDiscussionRepository } from "~discussions/server/repository/discussionRepository";
+import { createDiscussionRepository } from "#layers/discussions/server/repository/discussionRepository";
 
-export default defineEventHandler(async (event) => {
-  const session = await getUserSession(event);
-
-  if (!session?.user) {
-    throw createError({
-      statusCode: 401,
-      statusMessage: "Unauthorized",
-    });
-  }
-
-  const sessionUser = session.user as SessionUser;
-
-  if (!sessionUser.teamId) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "User must belong to a team",
-    });
-  }
+export default defineAuthenticatedEventHandler(async (event, sessionUser) => {
+  assertDiscussionTeamMember(sessionUser);
 
   const body = await readBody(event);
 
@@ -26,16 +9,15 @@ export default defineEventHandler(async (event) => {
   if (!validationResult.success) {
     throw createError({
       statusCode: 400,
-      statusMessage: "Validation failed",
-      data: validationResult.error.issues,
+      statusMessage: "Invalid discussion",
     });
   }
 
   const { title, body: discussionBody } = validationResult.data;
 
-  const discussionRepository = await createDiscussionRepository(event);
+  const discussionRepository = createDiscussionRepository();
 
-  const discussion = await discussionRepository.create({
+  await discussionRepository.create({
     title,
     body: discussionBody,
     authorId: sessionUser.id,
@@ -43,5 +25,4 @@ export default defineEventHandler(async (event) => {
   });
 
   setResponseStatus(event, 201);
-  return { discussion };
 });

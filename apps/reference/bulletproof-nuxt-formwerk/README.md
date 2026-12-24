@@ -1,14 +1,13 @@
 # Bulletproof Nuxt with Formwerk
 
-This [Bulletproof Nuxt](../../bulletproof-nuxt/) reference uses Formwerk with Zod for form handling.
+This [Bulletproof Nuxt](../../bulletproof-nuxt/) reference uses [Formwerk](https://formwerk.dev/) with Zod. It runs on Node.js with SQLite.
 
 ## Run locally
 
-Copy `.env.example` to `.env` and set `NUXT_APP_SECRET` to the output of `openssl rand -hex 32`. Keep the example database URL for local SQLite.
-
 ```sh
 pnpm install
-pnpm db:push
+cp .env.example .env
+pnpm db:migrate
 pnpm db:seed
 pnpm dev
 ```
