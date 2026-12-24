@@ -9,6 +9,7 @@ on:
       - "apps/reference/bulletproof-nuxt-tanstack-form/**"
       - "apps/reference/bulletproof-nuxt-tanstack-query/**"
       - "apps/reference/bulletproof-nuxt-formwerk/**"
+      - "apps/reference/bulletproof-nuxt-formisch/**"
       - "apps/reference/bulletproof-nuxt-pinia-colada/**"
       - "apps/reference/bulletproof-nuxt-original-ui/**"
       - "pnpm-lock.yaml"
@@ -22,6 +23,7 @@ on:
       - "apps/reference/bulletproof-nuxt-tanstack-form/**"
       - "apps/reference/bulletproof-nuxt-tanstack-query/**"
       - "apps/reference/bulletproof-nuxt-formwerk/**"
+      - "apps/reference/bulletproof-nuxt-formisch/**"
       - "apps/reference/bulletproof-nuxt-pinia-colada/**"
       - "apps/reference/bulletproof-nuxt-original-ui/**"
       - "pnpm-lock.yaml"
@@ -38,6 +40,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - app: reference/bulletproof-nuxt-formisch
+            app_slug: bulletproof-nuxt-formisch
           - app: reference/bulletproof-nuxt-veevalidate
             app_slug: bulletproof-nuxt-veevalidate
           - app: reference/bulletproof-nuxt-tanstack-form
@@ -80,6 +84,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - app: reference/bulletproof-nuxt-formisch
+            app_slug: bulletproof-nuxt-formisch
           - app: reference/bulletproof-nuxt-veevalidate
             app_slug: bulletproof-nuxt-veevalidate
           - app: reference/bulletproof-nuxt-tanstack-form
