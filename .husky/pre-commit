@@ -5,6 +5,7 @@ for app in \
   reference/bulletproof-nuxt-tanstack-form \
   reference/bulletproof-nuxt-tanstack-query \
   reference/bulletproof-nuxt-formwerk \
+  reference/bulletproof-nuxt-formisch \
   reference/bulletproof-nuxt-pinia-colada \
   reference/bulletproof-nuxt-original-ui
 do

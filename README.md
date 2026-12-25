@@ -28,6 +28,7 @@ The showcases combine Nuxt and related libraries in working applications. Develo
 | [reference/bulletproof-nuxt-veevalidate](apps/reference/bulletproof-nuxt-veevalidate) | Earlier form implementation | VeeValidate, Zod v3 | - |
 | [reference/bulletproof-nuxt-tanstack-form](apps/reference/bulletproof-nuxt-tanstack-form) | Form handling comparison | TanStack Form, Zod v4 | - |
 | [reference/bulletproof-nuxt-formwerk](apps/reference/bulletproof-nuxt-formwerk) | Form handling comparison | Formwerk, Zod v4 | - |
+| [reference/bulletproof-nuxt-formisch](apps/reference/bulletproof-nuxt-formisch) | Form handling comparison | Formisch, Valibot, Zod v4 | - |
 | [reference/bulletproof-nuxt-pinia-colada](apps/reference/bulletproof-nuxt-pinia-colada) | Server-state comparison | Pinia Colada | - |
 | [reference/bulletproof-nuxt-tanstack-query](apps/reference/bulletproof-nuxt-tanstack-query) | Server-state comparison | Nuxt Query, TanStack Query | - |
 | [reference/bulletproof-nuxt-original-ui](apps/reference/bulletproof-nuxt-original-ui) | Port of the original Bulletproof React UI composition | Nuxt Layers, Regle, Reka UI | - |
