@@ -234,7 +234,7 @@ importers:
     dependencies:
       '@ai-sdk/gateway':
         specifier: ^3.0.244
-        version: 3.0.256(zod@4.6.7)
+        version: 3.0.257(zod@4.6.7)
       '@ai-sdk/vue':
         specifier: ^3.0.339
         version: 3.0.351(@vue/test-utils@2.6.0(@vue/compiler-dom@3.5.47)(@vue/server-renderer@3.5.47)(vue@3.5.47(typescript@5.9.3)))(vue@3.5.47(typescript@5.9.3))(zod@4.6.7)
@@ -1698,6 +1698,12 @@ packages:
 
   '@ai-sdk/gateway@3.0.256':
     resolution: {integrity: sha512-cyTbQSTJFHMKpoBxY7rlphCvf6aveEDgvK3U5Ctm6eNCj9BgL2vpkfS2YV1RRCqU+bKqxCyVsLnlbW8lUQtN7w==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      zod: ^3.25.76 || ^4.1.8
+
+  '@ai-sdk/gateway@3.0.257':
+    resolution: {integrity: sha512-uq5uqfxma2MtOHKNcU+vsBsVvbl7hro5U4bigW1Hre2ko6kOLcePd6O0XKpBnu47VF3tLkdSUOeljDEp1+FxKQ==}
     engines: {node: '>=18'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -12650,6 +12656,13 @@ snapshots:
       '@poppinss/utils': 6.10.1
 
   '@ai-sdk/gateway@3.0.256(zod@4.6.7)':
+    dependencies:
+      '@ai-sdk/provider': 3.0.19
+      '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
+      '@vercel/oidc': 3.2.0
+      zod: 4.6.7
+
+  '@ai-sdk/gateway@3.0.257(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 3.0.19
       '@ai-sdk/provider-utils': 4.0.69(zod@4.6.7)
