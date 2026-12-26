@@ -24,7 +24,7 @@ The showcases combine Nuxt and related libraries in working applications. Develo
 
 | App | Description | Key Libraries | Demo |
 | ---------- | ------------- | --------------- | ------ |
-| [reference/bulletproof-vue-vite](apps/reference/bulletproof-vue-vite) | Vue SPA (direct port from React) | Vue Router, TanStack Query, Pinia | [Live](https://bulletproof-vue.pages.dev) |
+| [reference/bulletproof-vue-vite](apps/reference/bulletproof-vue-vite) | Vue SPA (direct port from React) | Vue Router, TanStack Query, Pinia | [Live](https://bulletproof-vue.stackhacker.io) |
 | [reference/bulletproof-nuxt-veevalidate](apps/reference/bulletproof-nuxt-veevalidate) | Earlier form implementation | VeeValidate, Zod v3 | - |
 | [reference/bulletproof-nuxt-tanstack-form](apps/reference/bulletproof-nuxt-tanstack-form) | Form handling comparison | TanStack Form, Zod v4 | - |
 | [reference/bulletproof-nuxt-formwerk](apps/reference/bulletproof-nuxt-formwerk) | Form handling comparison | Formwerk, Zod v4 | - |
