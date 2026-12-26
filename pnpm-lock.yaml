@@ -294,7 +294,7 @@ importers:
         version: 0.5.34(confbox@0.3.2)(dotenv@18.0.10)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.157.0)(rolldown@1.5.1)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.5.1)(rollup@4.69.2)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)))
       nuxt-charts:
         specifier: ^2.2.4
-        version: 2.2.4(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3))
+        version: 2.2.5(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3))
       reka-ui:
         specifier: ^2.12.0
         version: 2.12.0(vue@3.5.47(typescript@5.9.3))
@@ -10125,8 +10125,8 @@ packages:
       '@simplewebauthn/server':
         optional: true
 
-  nuxt-charts@2.2.4:
-    resolution: {integrity: sha512-cpTc5gmmApQ2W+wkmjFyndF/uIvj8i9cCtPJ/Np9KN1YId6S/+11B8P/PmD9rvT2/q5bZ2NXW30RsrZxpK8DUA==}
+  nuxt-charts@2.2.5:
+    resolution: {integrity: sha512-fE6xQtihVUIzf6MRsjwNaWa7yY1fudSjztMmXbqoXOcQM6YNsU0GMROEXwwHHRBvbOBpFTfEIgriFP9Cuy5AlA==}
 
   nuxt-component-meta@0.19.0:
     resolution: {integrity: sha512-tPfLqJVSOsGu5Tj0NB5f1DFVa4GYEbwfWqrsiO0niS+LyCTof2FoC5iIYAzA4u2+EeYx6UIpxPnoJhIK7p1raw==}
@@ -12514,8 +12514,8 @@ packages:
   vue-bundle-renderer@2.5.0:
     resolution: {integrity: sha512-1dFEyECSjbpSXjblL5b7T/JWtxsABoSgmYaCrxih5Khuy67AOjd7YZnaaqQTzggy12glZl85zSjJ2utuJa8/nA==}
 
-  vue-chrts@2.2.4:
-    resolution: {integrity: sha512-mwFRDdWiATWQuENNI0xOth0ia2o+fRl9Hko7tu5IwNqP3ojY7OaEBJl28+SDjeR6iPuGZWoHFKWYO2yGQvSzYg==}
+  vue-chrts@2.2.5:
+    resolution: {integrity: sha512-+hNi2umCfEIdagOCrfcBsfFZft4XCIydyPUBbWxDblbtIMsjQoYAjHjSTpK17nZZo7VM16xuvVuLbahVANEuwQ==}
     peerDependencies:
       vue: 3.5.47
 
@@ -25802,9 +25802,9 @@ snapshots:
       - rolldown
       - unplugin
 
-  nuxt-charts@2.2.4(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3)):
+  nuxt-charts@2.2.5(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3)):
     dependencies:
-      vue-chrts: 2.2.4(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3))
+      vue-chrts: 2.2.5(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3))
     transitivePeerDependencies:
       - '@types/react'
       - geotiff
@@ -30102,7 +30102,7 @@ snapshots:
     dependencies:
       ufo: 1.6.4
 
-  vue-chrts@2.2.4(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3)):
+  vue-chrts@2.2.5(@types/react@19.2.10)(react@19.2.4)(vue@3.5.47(typescript@5.9.3)):
     dependencies:
       '@turf/boolean-point-in-polygon': 7.5.1
       '@unovis/ts': 1.8.1(@types/react@19.2.10)(react@19.2.4)
