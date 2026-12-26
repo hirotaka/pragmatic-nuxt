@@ -2,10 +2,12 @@
   "extends": "@tsconfig/node26/tsconfig.json",
   "include": [
     "vite.config.*",
+    "cloudflare.config.ts",
     "vitest.config.*",
     "cypress.config.*",
     "nightwatch.conf.*",
-    "playwright.config.*"
+    "playwright.config.*",
+    "playwright.cloudflare.config.ts"
   ],
   "compilerOptions": {
     "noEmit": true,

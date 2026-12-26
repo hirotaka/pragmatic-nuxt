@@ -1,26 +1,47 @@
+import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 
-import { defineConfig, loadEnv } from 'vite';
+import { cloudflare } from '@cloudflare/vite-plugin';
+import { defineConfig, loadEnv, type Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import vueJsx from '@vitejs/plugin-vue-jsx';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import tailwindcss from '@tailwindcss/vite';
+
+const pagesRedirects: Plugin = {
+  name: 'pages-redirects',
+  apply: 'build',
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: '_redirects',
+      source: readFileSync(new URL('./_redirects', import.meta.url)),
+    });
+  },
+};
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
   // Load env file based on `mode` in the current working directory.
   // Set the third parameter to '' to load all env regardless of the `VITE_` prefix.
   const env = loadEnv(mode, process.cwd(), '');
+  const isWorker = mode === 'cloudflare';
 
   return {
-    plugins: [tailwindcss(), vue(), vueJsx(), vueDevTools()],
+    plugins: [
+      tailwindcss(),
+      vue(),
+      vueJsx(),
+      vueDevTools(),
+      isWorker ? cloudflare() : pagesRedirects,
+    ],
     define: {
       // Set default values for environment variables
       'import.meta.env.VITE_APP_API_URL': JSON.stringify(
-        env.VITE_APP_API_URL ?? '',
+        isWorker ? '' : (env.VITE_APP_API_URL ?? ''),
       ),
       'import.meta.env.VITE_APP_ENABLE_API_MOCKING': JSON.stringify(
-        env.VITE_APP_ENABLE_API_MOCKING || 'true',
+        isWorker ? 'true' : (env.VITE_APP_ENABLE_API_MOCKING || 'true'),
       ),
     },
     resolve: {
