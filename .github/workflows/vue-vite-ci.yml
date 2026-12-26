@@ -65,6 +65,12 @@ jobs:
         run: pnpm exec playwright install --with-deps
       - name: Run Playwright tests
         run: pnpm run test:e2e
+      - name: Build and check the Cloudflare Worker candidate
+        run: |
+          pnpm run build:cloudflare
+          pnpm run check:cloudflare
+      - name: Test local Worker routing
+        run: pnpm run test:e2e:cloudflare
       - uses: actions/upload-artifact@v7
         if: always()
         with:
