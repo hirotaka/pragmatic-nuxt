@@ -4,7 +4,7 @@ The application is relatively simple. Users can create teams where other users c
 
 A team is created during the registration if the user didn't choose to join an existing team and the user becomes the admin of it.
 
-[Demo](https://bulletproof-nuxt.pages.dev)
+[Demo](https://bulletproof-nuxt.stackhacker.io)
 
 ## Data model
 
