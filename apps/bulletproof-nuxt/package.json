@@ -21,8 +21,6 @@
     "db:migrate": "rm -rf .nuxt && nuxt db migrate",
     "db:reset": "rm -rf .data/db && pnpm db:migrate",
     "db:seed": "nuxt prepare && node --experimental-strip-types server/db/seed/seedCli.mjs",
-    "db:clear:d1": "wrangler d1 execute bulletproof-nuxt --remote --file db/clear.sql",
-    "db:clear:d1:preview": "wrangler d1 execute bulletproof-nuxt-preview --remote --file db/clear.sql",
     "deploy:cloudflare": ": \"${D1_DATABASE_ID:?}\" && pnpm exec wrangler --cwd .output/server d1 migrations apply DB --remote && pnpm exec wrangler --cwd .output deploy --keep-vars",
     "deploy:cloudflare:preview": ": \"${D1_DATABASE_ID:?}\" && pnpm exec wrangler --cwd .output/server d1 migrations apply DB --remote && pnpm exec wrangler preview --config .output/server/wrangler.json",
     "lint": "eslint .",

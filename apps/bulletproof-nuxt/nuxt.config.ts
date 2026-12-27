@@ -7,6 +7,8 @@ const buildBranch = process.env.WORKERS_CI_BRANCH || "main";
 const isPreviewBuild = buildBranch !== "main";
 const isPostgresBuild = process.env.NUXT_HUB_DB_DIALECT === "postgresql";
 const isCloudflarePostgresBuild = isCloudflareBuild && isPostgresBuild;
+const hasCloudflareD1Config = isCloudflareBuild && !isPostgresBuild && Boolean(databaseId);
+const hasDemoReset = hasCloudflareD1Config && process.env.WORKERS_CI_BRANCH === "main";
 
 // Worker Previews don't inherit the top-level DB binding. Use the same D1
 // database for the demo's Preview runtime and Wrangler migrations.
@@ -55,8 +57,13 @@ export default defineNuxtConfig({
   },
   compatibilityDate: "2025-07-15",
   nitro: {
-    ignore: ["**/__tests__/**", "**/*.test.*", "**/*.spec.*"],
-    cloudflare: isCloudflareBuild && isPreviewBuild && !isPostgresBuild && databaseId
+    ignore: [
+      "**/__tests__/**",
+      "**/*.test.*",
+      "**/*.spec.*",
+      ...(hasDemoReset ? [] : ["**/plugins/demoReset.ts"]),
+    ],
+    cloudflare: hasCloudflareD1Config && isPreviewBuild
       ? { wrangler: previewWrangler }
       : undefined,
     typescript: {
