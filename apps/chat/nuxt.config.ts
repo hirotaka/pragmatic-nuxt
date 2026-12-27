@@ -6,6 +6,7 @@ import { privateHeaders } from './server/utils/private-headers'
 const dataDir = process.env.NUXT_HUB_DIR || '.data'
 const isCloudflareBuild = process.env.NITRO_PRESET === 'cloudflare_module'
 const isPreviewBuild = isCloudflareBuild && (process.env.WORKERS_CI_BRANCH || 'main') !== 'main'
+const hasDemoReset = isCloudflareBuild && process.env.WORKERS_CI_BRANCH === 'main'
 const preset = isCloudflareBuild ? 'cloudflare_module' : 'node-server'
 const databaseVariable = isPreviewBuild ? 'PREVIEW_D1_DATABASE_ID' : 'D1_DATABASE_ID'
 const bucketVariable = isPreviewBuild ? 'PREVIEW_R2_BUCKET_NAME' : 'R2_BUCKET_NAME'
@@ -97,6 +98,7 @@ export default defineNuxtConfig({
 
   nitro: {
     preset,
+    ignore: hasDemoReset ? [] : ['**/plugins/demoReset.ts'],
     cloudflare: isPreviewBuild ? { wrangler: previewWrangler } : undefined,
     experimental: {
       openAPI: true
