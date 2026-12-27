@@ -16,7 +16,7 @@ The showcases combine Nuxt and related libraries in working applications. Develo
 
 | App | Description | Key Libraries | Demo |
 | ---------- | ------------- | --------------- | ------ |
-| [bulletproof-nuxt](apps/bulletproof-nuxt) | A simple, scalable architecture for full-stack Nuxt applications | Nuxt Layers, shadcn-vue, Regle, Zod v4, Drizzle ORM | [Live](https://bulletproof-nuxt.pages.dev) |
+| [bulletproof-nuxt](apps/bulletproof-nuxt) | A simple, scalable architecture for full-stack Nuxt applications | Nuxt Layers, shadcn-vue, Regle, Zod v4, Drizzle ORM | [Live](https://bulletproof-nuxt.stackhacker.io) |
 | [nuxt-content](apps/nuxt-content) | Content-driven Nuxt app with docs, blog, pricing, and changelog | Nuxt Content, MDC, shadcn-vue | [Live](https://nuxt-content.stackhacker.io/) |
 | [chat](apps/chat) | AI chat app | AI SDK, NuxtHub | - |
 
