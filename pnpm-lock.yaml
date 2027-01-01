@@ -246,7 +246,7 @@ importers:
         version: 1.2.170
       '@iconify-json/simple-icons':
         specifier: ^1.2.104
-        version: 1.2.107
+        version: 1.2.108
       '@libsql/client':
         specifier: ^0.18.0
         version: 0.18.0
@@ -370,7 +370,7 @@ importers:
         version: 1.2.3
       '@iconify-json/simple-icons':
         specifier: ^1.2.101
-        version: 1.2.107
+        version: 1.2.108
       '@nuxt/content':
         specifier: ^3.16.2
         version: 3.17.1(@electric-sql/pglite@0.6.4)(@libsql/client@0.18.0)(@nuxt/schema@4.7.1)(@oxc-project/types@0.160.0)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(magic-string@1.4.5)(magicast@0.5.5)(mlly@1.8.2)(oxc-parser@0.157.0)(rolldown@1.5.1)(rollup@4.69.2)(supports-color@10.2.2)(valibot@1.6.0(typescript@5.9.3))(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1))
@@ -2829,8 +2829,8 @@ packages:
   '@iconify-json/mdi@1.2.3':
     resolution: {integrity: sha512-O3cLwbDOK7NNDf2ihaQOH5F9JglnulNDFV7WprU2dSoZu3h3cWH//h74uQAB87brHmvFVxIOkuBX2sZSzYhScg==}
 
-  '@iconify-json/simple-icons@1.2.107':
-    resolution: {integrity: sha512-rSewGYyWwItIp+wn9sUC6V4ILwwkOxYaVVrw3Tn/oL3R1OuQUEvgyY7Tu9B9sJCBwq2b2yogbyJ7xaxa7EFXFA==}
+  '@iconify-json/simple-icons@1.2.108':
+    resolution: {integrity: sha512-aZDRhPQgRxPI+8DdTVjWl50D6Ui0utcbqgRpppZT7HH5L8qo3YnGMhAA8T7GIPhRPDQx+zfu+fkFeWvq+VtJtw==}
 
   '@iconify-json/uil@1.2.4':
     resolution: {integrity: sha512-XhkAphoEn8kEfXCF8w0c5+8XvVMOxu88FCf4aL+Tqjn6iu2KDg0BL8mgs6Di/V6OWAcFpEIfZi3hQ1CHmfhRxw==}
@@ -14092,7 +14092,7 @@ snapshots:
     dependencies:
       '@iconify/types': 2.0.0
 
-  '@iconify-json/simple-icons@1.2.107':
+  '@iconify-json/simple-icons@1.2.108':
     dependencies:
       '@iconify/types': 2.0.0
 
