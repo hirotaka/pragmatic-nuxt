@@ -29,7 +29,7 @@
     "@libsql/client": "^0.18.0",
     "@lucide/vue": "^1.48.0",
     "@nuxt/icon": "^2.5.1",
-    "@nuxthub/core": "0.10.15",
+    "@nuxthub/core": "0.10.17",
     "@pinia/nuxt": "^0.11.3",
     "@tanstack/vue-form": "^1.33.6",
     "@vueuse/core": "^15.0.0",
