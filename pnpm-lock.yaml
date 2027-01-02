@@ -20,7 +20,7 @@ overrides:
   node-forge: 1.5.0
   picomatch: 4.0.7
   qs: 6.17.2
-  srvx: 1.0.10
+  srvx: 1.0.11
   yaml: 2.9.1
   '@eslint/config-inspector@1.4.2>h3': 2.0.8
   nuxt-auth-utils@0.5.29>h3: 1.15.11
@@ -11457,8 +11457,8 @@ packages:
     resolution: {integrity: sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==}
     engines: {node: '>= 10.x'}
 
-  srvx@1.0.10:
-    resolution: {integrity: sha512-3kIzb8RHaNTTuQEy/9hgh/UQudSzqYP6kZzyzBBULm1D4kGbgBU867Q/2kCfWS0X3GZuVEgmOKcY0nAXXBePXg==}
+  srvx@1.0.11:
+    resolution: {integrity: sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==}
     engines: {node: '>=20.16.0'}
     hasBin: true
 
@@ -14689,7 +14689,7 @@ snapshots:
       pkg-types: 2.4.0
       rc9: 3.1.0
       scule: 1.3.0
-      srvx: 1.0.10
+      srvx: 1.0.11
       std-env: 4.3.0
       tinyclip: 1.0.3
       tinyexec: 1.4.0
@@ -14722,7 +14722,7 @@ snapshots:
       pkg-types: 2.4.0
       rc9: 3.1.0
       scule: 1.3.0
-      srvx: 1.0.10
+      srvx: 1.0.11
       std-env: 4.3.0
       tinyclip: 1.0.3
       tinyexec: 1.4.0
@@ -17054,7 +17054,7 @@ snapshots:
       pathe: 2.0.3
       rolldown: 1.3.4
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
       std-env: 4.3.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.25
@@ -17117,7 +17117,7 @@ snapshots:
       pathe: 2.0.3
       rolldown: 1.3.4
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
       std-env: 4.3.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.25
@@ -17180,7 +17180,7 @@ snapshots:
       pathe: 2.0.3
       rolldown: 1.3.4
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
       std-env: 4.3.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.25
@@ -17243,7 +17243,7 @@ snapshots:
       pathe: 2.0.3
       rolldown: 1.3.4
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
       std-env: 4.3.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.25
@@ -17306,7 +17306,7 @@ snapshots:
       pathe: 2.0.3
       rolldown: 1.3.4
       rou3: 1.0.0
-      srvx: 1.0.10
+      srvx: 1.0.11
       std-env: 4.3.0
       ufo: 1.6.4
       unenv: 2.0.0-rc.25
@@ -18070,7 +18070,7 @@ snapshots:
       nuxt: 4.7.1(b5f8e56acc7fe63e61be114ce053c7fe)
       pathe: 2.0.3
       rou3: 0.9.2
-      srvx: 1.0.10
+      srvx: 1.0.11
       ufo: 1.6.4
       ultrahtml: 1.7.0
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -18096,7 +18096,7 @@ snapshots:
       nuxt: 4.7.1(a48b8d174801df1706ab960960baaa09)
       pathe: 2.0.3
       rou3: 0.9.2
-      srvx: 1.0.10
+      srvx: 1.0.11
       ufo: 1.6.4
       ultrahtml: 1.7.0
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -18122,7 +18122,7 @@ snapshots:
       nuxt: 4.7.1(c68745735e5d2014bbe4397ef93aea52)
       pathe: 2.0.3
       rou3: 0.9.2
-      srvx: 1.0.10
+      srvx: 1.0.11
       ufo: 1.6.4
       ultrahtml: 1.7.0
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -18148,7 +18148,7 @@ snapshots:
       nuxt: 4.7.1(dd4b8d63b8d1a5e4b901f2ab6af3ffb8)
       pathe: 2.0.3
       rou3: 0.9.2
-      srvx: 1.0.10
+      srvx: 1.0.11
       ufo: 1.6.4
       ultrahtml: 1.7.0
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -18174,7 +18174,7 @@ snapshots:
       nuxt: 4.7.1(fa0923068650be6072f07830b461f54c)
       pathe: 2.0.3
       rou3: 0.9.2
-      srvx: 1.0.10
+      srvx: 1.0.11
       ufo: 1.6.4
       ultrahtml: 1.7.0
       vite: 8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.16)(yaml@2.9.1)
@@ -22520,7 +22520,7 @@ snapshots:
 
   crossws@0.4.17(srvx@1.0.10):
     optionalDependencies:
-      srvx: 1.0.10
+      srvx: 1.0.11
 
   crypt@0.0.2: {}
 
@@ -28542,7 +28542,7 @@ snapshots:
 
   split2@4.2.0: {}
 
-  srvx@1.0.10: {}
+  srvx@1.0.11: {}
 
   stable-hash-x@0.2.0: {}
 
