@@ -306,7 +306,7 @@ importers:
         version: 3.23.0
       shiki-stream:
         specifier: ^0.1.4
-        version: 0.1.4(react@19.2.4)(solid-js@1.9.20)(vue@3.5.47(typescript@5.9.3))
+        version: 0.1.5(react@19.2.4)(solid-js@1.9.20)(vue@3.5.47(typescript@5.9.3))
       striptags:
         specifier: 3.2.0
         version: 3.2.0
@@ -5210,6 +5210,10 @@ packages:
     resolution: {integrity: sha512-uYEPnOiM5pR40dS6J1GpG3iL36M3VW884FTArGwI9rDqo9rYcEVyHhNHxiXVh/z0K3kcUC/m3cBVlQtzGCO/Ig==}
     engines: {node: '>=20'}
 
+  '@shikijs/core@4.8.3':
+    resolution: {integrity: sha512-gMEJ06JRc3ENitcN/z47h/G1FhgqYmQx9CR67ByAfLW4sUXeXkMDW25N/BPSo/IhQKZpXN2ZtQ2V3JzYr8upSw==}
+    engines: {node: '>=20'}
+
   '@shikijs/engine-javascript@3.23.0':
     resolution: {integrity: sha512-aHt9eiGFobmWR5uqJUViySI1bHMqrAgamWE1TYSUoftkAeCCAiGawPMwM+VCadylQtF4V3VNOZ5LmfItH5f3yA==}
 
@@ -5235,6 +5239,28 @@ packages:
     resolution: {integrity: sha512-iOKuil68JfiDNmdbPojpOCv0tuznlJVy2vQJv5RBrREw7mpQIedcvzMLjk+kWoHzIor80Xqq2BEv30QFnhc4fQ==}
     engines: {node: '>=20'}
 
+  '@shikijs/primitive@4.8.3':
+    resolution: {integrity: sha512-3Hi50hRKxU4sZ90gIxTJB1WCKnYQgt8C28Q9Hmaj6smutqXd7Wk0Woo1xqOBVNsMYTz4EXoI3cOrjzein1emcw==}
+    engines: {node: '>=20'}
+
+  '@shikijs/stream@4.8.3':
+    resolution: {integrity: sha512-cikl+6laLK7dGSl4T5xhNOA+0PDo6VKm6sPkh2CYrfFAPYe5yPzDVJZ5X+7w3b1M5+S8cobe66QzceIehM9loQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      react: ^19.0.0
+      solid-js: ^1.9.0
+      svelte: ^5.0.0-0
+      vue: 3.5.47
+    peerDependenciesMeta:
+      react:
+        optional: true
+      solid-js:
+        optional: true
+      svelte:
+        optional: true
+      vue:
+        optional: true
+
   '@shikijs/themes@3.23.0':
     resolution: {integrity: sha512-5qySYa1ZgAT18HR/ypENL9cUSGOeI2x+4IvYJu4JgVJdizn6kG4ia5Q1jDEOi7gTbN4RbuYtmHh0W3eccOrjMA==}
 
@@ -5251,6 +5277,10 @@ packages:
 
   '@shikijs/types@4.6.1':
     resolution: {integrity: sha512-0YTw9HSOBrPd+z8JzPr/z5HUWd8MqDDnud3zPtovcjtn+qxdEr03eWNRIN63PFDPZHfWeDEsi1J8r15LuENaPA==}
+    engines: {node: '>=20'}
+
+  '@shikijs/types@4.8.3':
+    resolution: {integrity: sha512-VpkobmbZgIelQbgGlfK/l9F64d671VQTA3OT9yrtyQFGABVEo2B0QJ/kKDnCjGk7CpZWOqBhodAxDP7FGFLM8Q==}
     engines: {node: '>=20'}
 
   '@shikijs/vscode-textmate@10.1.0':
@@ -11283,8 +11313,9 @@ packages:
     resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
     engines: {node: '>= 0.4'}
 
-  shiki-stream@0.1.4:
-    resolution: {integrity: sha512-4pz6JGSDmVTTkPJ/ueixHkFAXY4ySCc+unvCaDZV7hqq/sdJZirRxgIXSuNSKgiFlGTgRR97sdu2R8K55sPsrw==}
+  shiki-stream@0.1.5:
+    resolution: {integrity: sha512-DzkqVlqf02Tp4zTFNgJp+3rOG2RkuoONBq+Pm2sHslAlJ5M0QbR1devn4dr9SgcBTrtHTf6Rqyj3wVJi0g16Bw==}
+    deprecated: shiki-stream is now @shikijs/stream, please migrate by renaming the package
     peerDependencies:
       react: ^19.0.0
       solid-js: ^1.9.0
@@ -19569,6 +19600,14 @@ snapshots:
       '@types/hast': 3.0.5
       hast-util-to-html: 9.0.7
 
+  '@shikijs/core@4.8.3':
+    dependencies:
+      '@shikijs/primitive': 4.8.3
+      '@shikijs/types': 4.8.3
+      '@shikijs/vscode-textmate': 10.1.0
+      '@types/hast': 3.0.5
+      hast-util-to-html: 9.0.7
+
   '@shikijs/engine-javascript@3.23.0':
     dependencies:
       '@shikijs/types': 3.23.0
@@ -19605,6 +19644,20 @@ snapshots:
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
 
+  '@shikijs/primitive@4.8.3':
+    dependencies:
+      '@shikijs/types': 4.8.3
+      '@shikijs/vscode-textmate': 10.1.0
+      '@types/hast': 3.0.5
+
+  '@shikijs/stream@4.8.3(react@19.2.4)(solid-js@1.9.20)(vue@3.5.47(typescript@5.9.3))':
+    dependencies:
+      '@shikijs/core': 4.8.3
+    optionalDependencies:
+      react: 19.2.4
+      solid-js: 1.9.20
+      vue: 3.5.47(typescript@5.9.3)
+
   '@shikijs/themes@3.23.0':
     dependencies:
       '@shikijs/types': 3.23.0
@@ -19624,6 +19677,11 @@ snapshots:
       '@types/hast': 3.0.5
 
   '@shikijs/types@4.6.1':
+    dependencies:
+      '@shikijs/vscode-textmate': 10.1.0
+      '@types/hast': 3.0.5
+
+  '@shikijs/types@4.8.3':
     dependencies:
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
@@ -28357,13 +28415,15 @@ snapshots:
 
   shell-quote@1.12.0: {}
 
-  shiki-stream@0.1.4(react@19.2.4)(solid-js@1.9.20)(vue@3.5.47(typescript@5.9.3)):
+  shiki-stream@0.1.5(react@19.2.4)(solid-js@1.9.20)(vue@3.5.47(typescript@5.9.3)):
     dependencies:
-      '@shikijs/core': 3.23.0
+      '@shikijs/stream': 4.8.3(react@19.2.4)(solid-js@1.9.20)(vue@3.5.47(typescript@5.9.3))
     optionalDependencies:
       react: 19.2.4
       solid-js: 1.9.20
       vue: 3.5.47(typescript@5.9.3)
+    transitivePeerDependencies:
+      - svelte
 
   shiki@3.23.0:
     dependencies:
